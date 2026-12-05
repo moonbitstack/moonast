@@ -1,6 +1,6 @@
 name = "moonbitstack/moonast"
 
-version = "0.3.2"
+version = "0.3.3"
 
 readme = "README.md"
 
@@ -35,7 +35,7 @@ description = "Code generation for MoonBit from annotated declarations."
 
 import {
   "moonbitlang/parser@0.4.9",
-  "moonbitlang/async@0.22.5",
+  "moonbitlang/async@0.22.11",
 }
 
 source = "src"

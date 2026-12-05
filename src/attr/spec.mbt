@@ -222,7 +222,7 @@ pub fn Spec::bind(
     guard param is Some(param) else { continue }
     // An argument that was given and did not fit is not a missing one: reporting
     // both would send the reader looking for an argument that is right there.
-    given.add(param.key)
+    given.insert(param.key)
     // An array is the list a repeated key writes, written once: `tags=["a", "b"]`
     // says what `tags="a", tags="b"` says, element by element read the same way.
     // Repeating stays the spec's to allow, so a second value for a parameter that
