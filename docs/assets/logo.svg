@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>moonast</title>
+  <path d="M6 6h38l14 14v38H20L6 44Z" fill="#15151a" stroke="#d8b154" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M44 6v14h14" fill="none" stroke="#d8b154" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="32" y="44" font-family="ui-monospace,Consolas,monospace" font-size="30" font-weight="800" fill="#f3dfa0" text-anchor="middle">#</text>
+</svg>
