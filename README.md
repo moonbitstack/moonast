@@ -481,6 +481,10 @@ passes the declaration's own.
 | `src/examples/proton-registrar` | A command registrar: `#proton.command(contract=…)` gathers the annotated functions into `register_commands`. |
 | `src/examples/play` | The same three packages compiled to JavaScript, which is what the site's playground runs. |
 
+## Conformance
+
+CI runs `moon check --target all --deny-warn`, `moon build --target all`, and `moon test --target all` on `ubuntu-26.04`, `macos-26`, and `windows-2025`. A dedicated `conformance` job verifies `attr`, `gen`, and `quote` across all four targets and `cli` on native, alongside example builds and `scripts/check_snippets.py`.
+
 ## Licence
 
 Apache-2.0.
