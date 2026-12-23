@@ -21,12 +21,12 @@ pub fn law_span_merge_contains(
 /// Merging a valid span with itself preserves both endpoints.
 pub fn law_span_merge_idempotent(
   start : Int32,
-  end : Int32,
+  stop : Int32,
 ) -> Bool where {
-  proof_require: start <= end,
+  proof_require: start <= stop,
   proof_ensure: res => res == true,
 } {
   let lo = if start <= start { start } else { start }
-  let hi = if end >= end { end } else { end }
-  lo == start && hi == end
+  let hi = if stop >= stop { stop } else { stop }
+  lo == start && hi == stop
 }
