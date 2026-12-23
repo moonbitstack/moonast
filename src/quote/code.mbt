@@ -2,8 +2,8 @@
 /// A piece of MoonBit: top-level declarations, an expression, a type, a name, or
 /// the text of a string literal. Codes come from rendering a template or from the
 /// literal constructors here, and fill the holes of other templates.
-pub struct Code {
-  priv body : Body
+struct Code {
+  body : Body
 }
 
 ///|

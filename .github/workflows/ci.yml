@@ -107,3 +107,9 @@ jobs:
           moon test --target all -p moonbitstack/moonast/gen
           moon test --target all -p moonbitstack/moonast/quote
           moon test --target native -p moonbitstack/moonast/cli
+
+      - name: install system deps (z3)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends z3
+
+      - name: formal proof (moon prove)
+        run: moon prove src/laws

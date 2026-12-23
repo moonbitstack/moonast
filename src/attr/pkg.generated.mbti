@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonast/attr"
 
 import {
@@ -59,9 +59,7 @@ pub fn Kind::equal(Self, Self) -> Bool
 pub fn Kind::not_equal(Self, Self) -> Bool
 pub fn Kind::to_repr(Self) -> @debug.Repr
 
-pub struct Spec {
-  // private fields
-}
+type Spec
 pub fn Spec::bind(Self, @attribute.Attribute, file? : String, all? : Bool) -> Args raise Refused
 pub fn Spec::many(Self, String, Kind, positional? : Bool) -> Self
 pub fn Spec::new(StringView) -> Self

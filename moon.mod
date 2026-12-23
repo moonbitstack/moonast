@@ -1,6 +1,6 @@
 name = "moonbitstack/moonast"
 
-version = "0.3.3"
+version = "0.4.0"
 
 readme = "README.md"
 
@@ -28,7 +28,9 @@ keywords = [
   "quote",
   "syntax-tree",
   "parser",
-  "moonbit",
+  "syn",
+  "quote",
+  "rust-proc-macro",
 ]
 
 description = "Code generation for MoonBit from annotated declarations."

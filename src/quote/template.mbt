@@ -5,11 +5,11 @@
 /// or constructor goes and `$name` where a value or a name goes. `$name*` takes a
 /// list and expands among statements, array elements, positional arguments, a
 /// match's cases and a record's fields. `$$` is a literal dollar sign.
-pub struct Template {
-  priv kind : Kind
-  priv source : String
-  priv ones : Map[String, Body]
-  priv manys : Map[String, Array[Body]]
+struct Template {
+  kind : Kind
+  source : String
+  ones : Map[String, Body]
+  manys : Map[String, Array[Body]]
 }
 
 ///|

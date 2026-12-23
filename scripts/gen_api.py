@@ -107,6 +107,11 @@ def parse_mbti(text):
             current = block if base.rstrip().endswith("{") else None
             continue
 
+        m = re.match(r"^type ([A-Za-z_]\w*)$", line)
+        if m:
+            blocks.append(Item("struct", m.group(1), line.rstrip()))
+            continue
+
         if current is not None:
             if line.strip().startswith("}"):
                 current = None

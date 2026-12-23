@@ -200,7 +200,7 @@ inspect(code.to_string(), content=&quot;Array[User]&quot;)</code></pre></div>
 </div>
 <h3 class="group-head" id="quote-types">Types</h3>
 <div class="entry kind-type" id="quote.Code">
-<div class="sig">pub struct Code <a class="anchor" href="#quote.Code" aria-label="Link to Code">#</a></div>
+<div class="sig">type Code <a class="anchor" href="#quote.Code" aria-label="Link to Code">#</a></div>
 <div class="desc"><p>A piece of MoonBit: top-level declarations, an expression, a type, a name, or the text of a string literal. Codes come from rendering a template or from the literal constructors here, and fill the holes of other templates.</p></div>
 <div class="entry kind-value nested" id="quote.Code.items">
 <div class="sig">pub fn Code::items(Self) -&gt; @list.List[@syntax.Impl]? <a class="anchor" href="#quote.Code.items" aria-label="Link to Code::items">#</a></div>
@@ -218,7 +218,7 @@ inspect(code.items() is Some(_), content=&quot;true&quot;)</code></pre></div>
 </div>
 </div>
 <div class="entry kind-type" id="quote.Template">
-<div class="sig">pub struct Template <a class="anchor" href="#quote.Template" aria-label="Link to Template">#</a></div>
+<div class="sig">type Template <a class="anchor" href="#quote.Template" aria-label="Link to Template">#</a></div>
 <div class="desc"><p>A piece of MoonBit with holes, waiting to be filled and rendered.</p>
 <p>A hole is <code>$name</code>; write it in the case the position wants, <code>$T</code> where a type or constructor goes and <code>$name</code> where a value or a name goes. <code>$name*</code> takes a list and expands among statements, array elements, positional arguments, a match&#x27;s cases and a record&#x27;s fields. <code>$$</code> is a literal dollar sign.</p></div>
 <div class="entry kind-value nested" id="quote.Template.render">
@@ -448,7 +448,7 @@ inspect(args.strs(&quot;tag&quot;).join(&quot;, &quot;), content=&quot;users&quo
 </div>
 </div>
 <div class="entry kind-type" id="attr.Spec">
-<div class="sig">pub struct Spec <a class="anchor" href="#attr.Spec" aria-label="Link to Spec">#</a></div>
+<div class="sig">type Spec <a class="anchor" href="#attr.Spec" aria-label="Link to Spec">#</a></div>
 <div class="desc"><p>The parameters one annotation takes. Built by chaining:</p>
 <pre data-lang="moonbit"><code>Spec::new(&quot;app.get&quot;).positional(&quot;path&quot;, Str).optional(&quot;summary&quot;, Str).many(&quot;tags&quot;, Str)</code></pre></div>
 <div class="entry kind-value nested" id="attr.Spec.bind">

@@ -39,9 +39,9 @@ priv struct Param {
 /// ```moonbit nocheck
 /// Spec::new("app.get").positional("path", Str).optional("summary", Str).many("tags", Str)
 /// ```
-pub struct Spec {
-  priv name : String
-  priv params : Array[Param]
+struct Spec {
+  name : String
+  params : Array[Param]
 }
 
 ///|

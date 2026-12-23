@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonast/quote"
 
 import {
@@ -49,17 +49,13 @@ pub fn Refused::to_string(Self) -> String
 pub impl Show for Refused
 
 // Types and methods
-pub struct Code {
-  // private fields
-}
+type Code
 pub fn Code::items(Self) -> @list.List[@syntax.Impl]?
 pub fn Code::output(Self, &Logger) -> Unit
 pub fn Code::to_string(Self) -> String
 pub impl Show for Code
 
-pub struct Template {
-  // private fields
-}
+type Template
 pub fn Template::render(Self) -> Code raise Refused
 pub fn Template::set(Self, String, Code) -> Self
 pub fn Template::splice(Self, String, Array[Code]) -> Self
