@@ -21,6 +21,9 @@ priv enum Body {
   /// The fields of a record, kept the same way. Written `label: value`, the same
   /// text is a labelled argument, so one code fills both places.
   Fields(@syntax.Impl)
+  /// One match pattern, kept inside a single-arm wrapper match so it formats
+  /// and splices cleanly into pattern positions.
+  Pat(@syntax.Impl)
 }
 
 ///|
@@ -226,6 +229,8 @@ fn print(body : Body) -> String {
     Text(t) => "\"" + escape(t) + "\""
     Cases(w) => uncase(unwrap_body(@fmt.impls_to_string(@list.singleton(w))))
     Fields(w) => unfield(unwrap_body(@fmt.impls_to_string(@list.singleton(w))))
+    Pat(w) =>
+      unwrap_pat(uncase(unwrap_body(@fmt.impls_to_string(@list.singleton(w)))))
   }
 }
 

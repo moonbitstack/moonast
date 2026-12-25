@@ -135,3 +135,34 @@ pub fn malformed(
   .filter(a => name_of(a) is None && a.raw.has_prefix(prefix))
   .collect()
 }
+
+///|
+/// Declarative typed binding from a raw `#lib.name(...)` attribute to a domain
+/// configuration value, following the Rust `darling` / `zyn` pattern.
+pub(open) trait FromAttr {
+  fn from_attr(@attribute.Attribute, String) -> Self raise Refused
+}
+
+///|
+/// Bind one attribute into a strongly typed value `T` via `FromAttr`.
+pub fn[T : FromAttr] bind_attr(
+  attr : @attribute.Attribute,
+  file~ : String = "",
+) -> T raise Refused {
+  T::from_attr(attr, file)
+}
+
+///|
+/// Find the first annotation called `name` and bind it into `T` via `FromAttr`.
+/// Returns `None` when no annotation with `name` is present; propagates any
+/// binding refusal with `file` and source position.
+pub fn[T : FromAttr] find_attr(
+  attrs : @list.List[@attribute.Attribute],
+  name : StringView,
+  file~ : String = "",
+) -> T? raise Refused {
+  match find(attrs, name) {
+    Some(a) => Some(T::from_attr(a, file))
+    None => None
+  }
+}

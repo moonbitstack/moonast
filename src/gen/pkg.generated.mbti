@@ -18,9 +18,17 @@ pub fn object_schema(Array[Param], String) -> String raise
 
 pub fn read(String, String) -> Array[Decl] raise Refused
 
+pub fn read_impls(ArrayView[Decl]) -> Array[ImplView]
+
+pub fn read_traits(ArrayView[Decl]) -> Array[TraitView]
+
 pub fn render(&Generator, Array[(String, String)]) -> String raise
 
+pub fn run_lints(ArrayView[&LintRule], ArrayView[Decl]) -> Array[LintFinding]
+
 pub fn type_args(StringView) -> (String, Array[String])?
+
+pub fn wrap_aspect(Decl, String, before? : @quote.Code, after? : @quote.Code) -> @quote.Code raise
 
 // Errors
 #derive(@debug.Debug)
@@ -47,6 +55,8 @@ pub(all) enum Decl {
   Func(owner~ : String?, name~ : String, params~ : Array[Param], returns~ : String?, is_async~ : Bool, attrs~ : @list.List[@attribute.Attribute], public~ : Bool, file~ : String, raw~ : @syntax.Impl)
   Other(file~ : String, attrs~ : @list.List[@attribute.Attribute], raw~ : @syntax.Impl)
 }
+pub fn Decl::as_impl(Self) -> ImplView?
+pub fn Decl::as_trait(Self) -> TraitView?
 pub fn Decl::attrs(Self) -> @list.List[@attribute.Attribute]
 pub fn Decl::file(Self) -> String
 pub fn Decl::is_public(Self) -> Bool
@@ -65,6 +75,31 @@ pub(all) struct Field {
   attrs : @list.List[@attribute.Attribute]
 }
 pub fn Field::to_repr(Self) -> @debug.Repr
+
+pub(all) struct ImplView {
+  trait_name : String?
+  self_ty : String
+  method_name : String?
+  params : Array[Param]
+  returns : String?
+  public : Bool
+  attrs : @list.List[@attribute.Attribute]
+  file : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LintFinding {
+  rule : String
+  file : String
+  name : String
+  message : String
+}
+pub fn LintFinding::equal(Self, Self) -> Bool
+pub fn LintFinding::not_equal(Self, Self) -> Bool
+pub fn LintFinding::output(Self, &Logger) -> Unit
+pub fn LintFinding::to_repr(Self) -> @debug.Repr
+pub fn LintFinding::to_string(Self) -> String
+pub impl Show for LintFinding
 
 pub(all) struct Param {
   name : String?
@@ -95,10 +130,32 @@ pub(all) enum Shape {
 }
 pub fn Shape::to_repr(Self) -> @debug.Repr
 
+pub(all) struct TraitMethod {
+  name : String
+  params : Array[Param]
+  returns : String?
+  has_default : Bool
+}
+
+pub(all) struct TraitView {
+  name : String
+  supers : Array[String]
+  methods : Array[TraitMethod]
+  public : Bool
+  open : Bool
+  attrs : @list.List[@attribute.Attribute]
+  file : String
+}
+
 // Type aliases
 
 // Traits
 pub(open) trait Generator {
   fn name(Self) -> String
   fn generate(Self, Array[Decl]) -> @quote.Code raise
+}
+
+pub(open) trait LintRule {
+  fn name(Self) -> String
+  fn check(Self, ArrayView[Decl]) -> Array[LintFinding]
 }

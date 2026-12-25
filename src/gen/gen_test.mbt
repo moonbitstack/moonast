@@ -273,3 +273,83 @@ test "a refusal about an annotation names the file the declaration came from" {
   }
   assert_eq(refused, "src/models.mbt:1:1: path is required")
 }
+
+///|
+struct NoUnderscoreName {}
+
+///|
+impl @gen.LintRule for NoUnderscoreName with fn name(_) {
+  "no-leading-underscore"
+}
+
+///|
+impl @gen.LintRule for NoUnderscoreName with fn check(_, decls) {
+  let out : Array[@gen.LintFinding] = []
+  for d in decls {
+    if d.name().has_prefix("_") {
+      out.push({
+        rule: "no-leading-underscore",
+        file: d.file(),
+        name: d.name(),
+        message: "declaration name starts with underscore",
+      })
+    }
+  }
+  out
+}
+
+///|
+test "TraitView, ImplView, LintRule and wrap_aspect reflect and wrap AST declarations" {
+  let source =
+    #|pub(open) trait Codec : Show {
+    #|  encode(Self) -> String
+    #|  label(Self) -> String = _
+    #|}
+    #|
+    #|pub impl Codec for Point with fn encode(self) -> String {
+    #|  ignore(self)
+    #|  "pt"
+    #|}
+    #|
+    #|pub fn _internal(x : Int, flag~ : Bool = false) -> Int raise {
+    #|  if flag { x + 1 } else { x }
+    #|}
+  let decls = @gen.read("codec.mbt", source)
+  let traits = @gen.read_traits(decls)
+  assert_eq(traits.length(), 1)
+  assert_eq(traits[0].name, "Codec")
+  assert_eq(traits[0].open, true)
+  assert_eq(traits[0].public, true)
+  assert_eq(traits[0].supers, ["Show"])
+  assert_eq(traits[0].methods.length(), 2)
+  assert_eq(traits[0].methods[0].name, "encode")
+  assert_eq(traits[0].methods[0].has_default, false)
+  assert_eq(traits[0].methods[1].name, "label")
+  assert_eq(traits[0].methods[1].has_default, true)
+
+  let impls = @gen.read_impls(decls)
+  assert_eq(impls.length(), 1)
+  assert_eq(impls[0].trait_name, Some("Codec"))
+  assert_eq(impls[0].self_ty, "Point")
+  assert_eq(impls[0].method_name, Some("encode"))
+  assert_eq(impls[0].returns, Some("String"))
+
+  let findings = @gen.run_lints([NoUnderscoreName::{ }], decls)
+  assert_eq(findings.length(), 1)
+  assert_eq(findings[0].name, "_internal")
+  assert_true(findings[0].to_string().contains("[no-leading-underscore]"))
+
+  let wrapped = @gen.wrap_aspect(
+    decls[2],
+    "traced_internal",
+    before=@quote.expr("log_enter()").render(),
+    after=@quote.expr("log_exit()").render(),
+  )
+  let text = wrapped.to_string()
+  assert_true(
+    text.contains("pub fn traced_internal(x : Int, flag? : Bool) -> Int raise"),
+  )
+  assert_true(text.contains("log_enter()"))
+  assert_true(text.contains("_internal(x, flag?)"))
+  assert_true(text.contains("log_exit()"))
+}

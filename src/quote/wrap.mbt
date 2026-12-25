@@ -65,6 +65,38 @@ fn parse_fields(source : String) -> @syntax.Impl raise Refused {
 }
 
 ///|
+fn parse_pat(source : String) -> @syntax.Impl raise Refused {
+  let impls = parse(
+    "fn \{wrapper}() -> Unit {\n  match \{subject} {\n    " +
+    source +
+    " => ()\n  }\n}",
+  )
+  guard impls is More(impl_, tail=Empty) &&
+    impl_
+    is TopFuncDef(
+      decl_body=DeclBody(
+        expr=Match(cases=More({ guard_: None, .. }, tail=Empty), ..),
+      ),
+      ..
+    ) else {
+    raise Template(msg="expected one pattern", line=1, column=1)
+  }
+  impl_
+}
+
+///|
+fn pat_of(impl_ : @syntax.Impl) -> @syntax.Pattern {
+  guard impl_
+    is TopFuncDef(
+      decl_body=DeclBody(expr=Match(cases=More(one, tail=Empty), ..)),
+      ..
+    ) else {
+    abort("a pattern code is always a single-arm wrapped match")
+  }
+  one.pattern
+}
+
+///|
 /// The cases of a rendered cases template.
 fn cases_of(impl_ : @syntax.Impl) -> @list.List[@syntax.Case] {
   guard impl_ is TopFuncDef(decl_body=DeclBody(expr=Match(cases~, ..)), ..) else {
@@ -125,4 +157,14 @@ fn unwrap_type(printed : String) -> String {
   let start = printed.find("(x : ").unwrap_or(0) + 5
   let end = printed.rev_find(") -> Unit").unwrap_or(printed.length())
   printed[start:end].to_owned()
+}
+
+///|
+/// The printed pattern of a single-arm wrapped match, without ` => ()`.
+fn unwrap_pat(case_text : String) -> String {
+  let trimmed = case_text.trim().to_owned()
+  match trimmed.rev_find(" => ()") {
+    Some(idx) => trimmed[:idx].trim().to_owned()
+    None => trimmed
+  }
 }

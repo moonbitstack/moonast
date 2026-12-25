@@ -10,7 +10,11 @@ import {
 // Values
 pub fn all(@list.List[@attribute.Attribute], StringView) -> Array[@attribute.Attribute]
 
+pub fn[T : FromAttr] bind_attr(@attribute.Attribute, file? : String) -> T raise Refused
+
 pub fn find(@list.List[@attribute.Attribute], StringView) -> @attribute.Attribute?
+
+pub fn[T : FromAttr] find_attr(@list.List[@attribute.Attribute], StringView, file? : String) -> T? raise Refused
 
 pub fn malformed(@list.List[@attribute.Attribute], StringView) -> Array[@attribute.Attribute]
 
@@ -81,3 +85,6 @@ pub fn Value::to_repr(Self) -> @debug.Repr
 // Type aliases
 
 // Traits
+pub(open) trait FromAttr {
+  fn from_attr(@attribute.Attribute, String) -> Self raise Refused
+}

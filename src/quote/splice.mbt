@@ -229,6 +229,7 @@ impl @syntax.MapVisitor for Splicer with fn visit_Pattern_Var(self, binder) {
     match body {
       Name(n) => return Var({ ..binder, name: n, })
       Text(t) => return Constant(c=String(escape(t)), loc=binder.loc)
+      Pat(w) => return pat_of(w)
       Expr(w) =>
         match expr_of(w) {
           Constant(c~, ..) => return Constant(c~, loc=binder.loc)
@@ -237,13 +238,13 @@ impl @syntax.MapVisitor for Splicer with fn visit_Pattern_Var(self, binder) {
               Some(pattern) => return pattern
               None =>
                 self.misfit(
-                  hole, "a name, a string, a literal, or an array of literals in a pattern",
+                  hole, "a name, a string, a literal, a pattern, or an array of literals in a pattern",
                 )
             }
         }
       _ =>
         self.misfit(
-          hole, "a name, a string, a literal, or an array of literals in a pattern",
+          hole, "a name, a string, a literal, a pattern, or an array of literals in a pattern",
         )
     }
   }

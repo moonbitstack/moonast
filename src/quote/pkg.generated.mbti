@@ -28,6 +28,8 @@ pub fn items(StringView) -> Template
 
 pub fn join(Array[Code]) -> Code raise Refused
 
+pub fn pat(StringView) -> Template
+
 pub fn string(StringView) -> Code
 
 pub fn ty(StringView) -> Template

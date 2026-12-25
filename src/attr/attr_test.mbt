@@ -361,3 +361,43 @@ test "a qualified payload reads as its qualifier and name" {
   let spec = @attr.Spec::new("demo.bind").required("contract", Path)
   assert_eq(spec.bind(attr).str("contract"), Some("pkg.create"))
 }
+
+///|
+#derive(Eq, Debug)
+struct RouteAttr {
+  path : String
+  deprecated : Bool
+}
+
+///|
+impl @attr.FromAttr for RouteAttr with fn from_attr(attr, file) {
+  let args = get.bind(attr, file~)
+  {
+    path: args.str("path").unwrap_or(""),
+    deprecated: args.bool("deprecated").unwrap_or(false),
+  }
+}
+
+///|
+test "FromAttr binds typed attribute payloads and propagates refusals" {
+  let attrs = attrs_of(
+    "#app.get(\"/items\", deprecated=true)\nfn list_items() -> Unit { () }",
+  )
+  let bound : RouteAttr? = @attr.find_attr(attrs, "app.get", file="routes.mbt")
+  assert_eq(bound, Some({ path: "/items", deprecated: true, }))
+  let missing : RouteAttr? = @attr.find_attr(
+    attrs,
+    "app.post",
+    file="routes.mbt",
+  )
+  assert_eq(missing, None)
+  let bad_attrs = attrs_of("#app.get(summary=\"x\")\nfn bad() -> Unit { () }")
+  guard bad_attrs is More(bad_attr, ..) else { fail("no annotation") }
+  let err = try {
+    let _ : RouteAttr = @attr.bind_attr(bad_attr, file="routes.mbt")
+    ""
+  } catch {
+    e => e.to_string()
+  }
+  assert_eq(err, "routes.mbt:1:1: path is required")
+}

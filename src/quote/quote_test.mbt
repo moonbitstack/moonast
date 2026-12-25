@@ -588,3 +588,24 @@ test "a hole that stands in a comment is refused" {
   }
   assert_eq(e.to_string().contains("$what stands where a fill cannot go"), true)
 }
+
+///|
+test "pat template formats and splices structured match patterns" {
+  let pat = @quote.pat("Some(($a, $b))")
+    .set("a", @quote.ident("head"))
+    .set("b", @quote.ident("tail"))
+    .render()
+  assert_eq(pat.to_string(), "Some((head, tail))")
+  let arm = @quote.cases("$pattern => $out")
+    .set("pattern", pat)
+    .set("out", @quote.ident("head"))
+    .render()
+  assert_eq(arm.to_string(), "Some((head, tail)) => head")
+  let expr = @quote.expr("match item {\n  $cases* => ()\n}")
+    .splice("cases", [arm, @quote.cases("None => 0").render()])
+    .render()
+  assert_eq(
+    expr.to_string(),
+    "match item {\n  Some((head, tail)) => head\n  None => 0\n}",
+  )
+}

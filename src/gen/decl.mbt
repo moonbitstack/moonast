@@ -478,3 +478,170 @@ pub fn read(file : String, source : String) -> Array[Decl] raise Refused {
   }
   impls.iter().map(i => view(source, file, i)).collect()
 }
+
+///|
+/// One method signature inside a `trait` declaration.
+pub(all) struct TraitMethod {
+  name : String
+  params : Array[Param]
+  returns : String?
+  has_default : Bool
+}
+
+///|
+/// Non-breaking structured reflection view of a `trait` declaration read off
+/// `Decl::Other` without modifying `Decl`'s enum constructors.
+pub(all) struct TraitView {
+  name : String
+  supers : Array[String]
+  methods : Array[TraitMethod]
+  public : Bool
+  open : Bool
+  attrs : @list.List[@attribute.Attribute]
+  file : String
+}
+
+///|
+/// Non-breaking structured reflection view of an `impl` declaration read off
+/// `Decl::Other` without modifying `Decl`'s enum constructors.
+pub(all) struct ImplView {
+  trait_name : String?
+  self_ty : String
+  method_name : String?
+  params : Array[Param]
+  returns : String?
+  public : Bool
+  attrs : @list.List[@attribute.Attribute]
+  file : String
+}
+
+///|
+fn render_type(ty : @syntax.Type) -> String {
+  match ty {
+    Any(..) => "_"
+    Name(constr_id~, tys~, ..) => {
+      let base = long_name(constr_id.id)
+      if tys.is_empty() {
+        base
+      } else {
+        base + "[" + tys.iter().map(render_type).collect().join(", ") + "]"
+      }
+    }
+    Option(ty~, ..) => render_type(ty) + "?"
+    Tuple(tys~, ..) =>
+      "(" + tys.iter().map(render_type).collect().join(", ") + ")"
+    Object(constr_id) => "&" + long_name(constr_id.id)
+    Arrow(args~, res~, is_async~, ..) => {
+      let prefix = if is_async is Some(_) { "async " } else { "" }
+      prefix +
+      "(" +
+      args.iter().map(render_type).collect().join(", ") +
+      ") -> " +
+      render_type(res)
+    }
+  }
+}
+
+///|
+fn param_ast(p : @syntax.Parameter) -> Param {
+  let ty = (t : @syntax.Type?) => t.map(render_type)
+  match p {
+    DiscardPositional(ty=t, ..) => { name: None, ty: ty(t), pass: Positional, }
+    Positional(binder~, ty=t) =>
+      { name: Some(binder.name), ty: ty(t), pass: Positional, }
+    Labelled(binder~, ty=t) =>
+      { name: Some(binder.name), ty: ty(t), pass: Labelled, }
+    Optional(binder~, ty=t, ..) =>
+      { name: Some(binder.name), ty: ty(t), pass: Defaulted, }
+    QuestionOptional(binder~, ty=t) =>
+      { name: Some(binder.name), ty: ty(t), pass: Optional, }
+  }
+}
+
+///|
+/// Project a `Decl` into a `TraitView` when its underlying AST is a `TopTrait`.
+pub fn Decl::as_trait(self : Decl) -> TraitView? {
+  match self.raw() {
+    TopTrait(decl) => {
+      let open = match decl.vis {
+        Pub(attr=Some("open"), ..) => true
+        _ => false
+      }
+      let supers = decl.supers.iter().map(s => long_name(s.trait_)).collect()
+      let methods = decl.methods
+        .iter()
+        .map(m => {
+          name: m.name.name,
+          params: m.params.iter().map(param_ast).collect(),
+          returns: m.return_type.map(render_type),
+          has_default: m.has_default is Some(_),
+        })
+        .collect()
+      Some({
+        name: decl.name.name,
+        supers,
+        methods,
+        public: visible(decl.vis),
+        open,
+        attrs: decl.attrs,
+        file: self.file(),
+      })
+    }
+    _ => None
+  }
+}
+
+///|
+/// Project a `Decl` into an `ImplView` when its underlying AST is a `TopImpl`
+/// or `TopImplRelation`.
+pub fn Decl::as_impl(self : Decl) -> ImplView? {
+  match self.raw() {
+    TopImpl(self_ty~, trait_~, method_name~, params~, ret_ty~, vis~, attrs~, ..) =>
+      Some({
+        trait_name: Some(long_name(trait_.name)),
+        self_ty: self_ty.map(render_type).unwrap_or(""),
+        method_name: Some(method_name.name),
+        params: params.iter().map(param_ast).collect(),
+        returns: ret_ty.map(render_type),
+        public: visible(vis),
+        attrs,
+        file: self.file(),
+      })
+    TopImplRelation(self_ty~, trait_~, vis~, attrs~, ..) =>
+      Some({
+        trait_name: Some(long_name(trait_.name)),
+        self_ty: render_type(self_ty),
+        method_name: None,
+        params: [],
+        returns: None,
+        public: visible(vis),
+        attrs,
+        file: self.file(),
+      })
+    _ => None
+  }
+}
+
+///|
+/// Extract every `TraitView` from `decls`, in source order.
+pub fn read_traits(decls : ArrayView[Decl]) -> Array[TraitView] {
+  let out : Array[TraitView] = []
+  for d in decls {
+    if d.as_trait() is Some(tv) {
+      out.push(tv)
+    }
+  }
+  out
+}
+
+///|
+/// Extract every `ImplView` from `decls`, in source order.
+pub fn read_impls(decls : ArrayView[Decl]) -> Array[ImplView] {
+  let out : Array[ImplView] = []
+  for d in decls {
+    if d.as_impl() is Some(iv) {
+      out.push(iv)
+    }
+  }
+  out
+}

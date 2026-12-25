@@ -19,6 +19,7 @@ priv enum Kind {
   Type
   Cases
   Fields
+  Pat
 }
 
 ///|
@@ -101,6 +102,23 @@ pub fn cases(source : StringView) -> Template {
 /// ```
 pub fn fields(source : StringView) -> Template {
   { kind: Fields, source: source.to_owned(), ones: Map([]), manys: Map([]), }
+}
+
+///|
+/// A template of one match pattern, for splicing into `$pattern` holes inside
+/// `match` arms or `let` destructuring patterns.
+///
+/// ```mbt check
+/// test {
+///   let p = @quote.pat("Some(($a, $b))")
+///     .set("a", @quote.ident("x"))
+///     .set("b", @quote.ident("y"))
+///     .render()
+///   inspect(p.to_string(), content="Some((x, y))")
+/// }
+/// ```
+pub fn pat(source : StringView) -> Template {
+  { kind: Pat, source: source.to_owned(), ones: Map([]), manys: Map([]), }
 }
 
 ///|
@@ -198,6 +216,7 @@ pub fn Template::render(self : Template) -> Code raise Refused {
     Cases => Cases(@syntax.MapVisitor::visit_Impl(splicer, parse_cases(text)))
     Fields =>
       Fields(@syntax.MapVisitor::visit_Impl(splicer, parse_fields(text)))
+    Pat => Pat(@syntax.MapVisitor::visit_Impl(splicer, parse_pat(text)))
   }
   if splicer.misfits.get(0) is Some(first) {
     raise first

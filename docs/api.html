@@ -49,6 +49,7 @@
 <a class="sub" href="#quote.int">int</a>
 <a class="sub" href="#quote.items">items</a>
 <a class="sub" href="#quote.join">join</a>
+<a class="sub" href="#quote.pat">pat</a>
 <a class="sub" href="#quote.string">string</a>
 <a class="sub" href="#quote.ty">ty</a>
 <a class="sub" href="#quote.Code">Code</a>
@@ -66,6 +67,7 @@
 <a class="sub" href="#attr.Kind">Kind</a>
 <a class="sub" href="#attr.Spec">Spec</a>
 <a class="sub" href="#attr.Value">Value</a>
+<a class="sub" href="#attr.FromAttr">FromAttr</a>
 <a class="sub" href="#attr.Refused">Refused</a>
 </div>
 <div class="group"><h4>gen</h4>
@@ -74,15 +76,24 @@
 <a class="sub" href="#gen.json_schema">json_schema</a>
 <a class="sub" href="#gen.object_schema">object_schema</a>
 <a class="sub" href="#gen.read">read</a>
+<a class="sub" href="#gen.read_impls">read_impls</a>
+<a class="sub" href="#gen.read_traits">read_traits</a>
 <a class="sub" href="#gen.render">render</a>
+<a class="sub" href="#gen.run_lints">run_lints</a>
 <a class="sub" href="#gen.type_args">type_args</a>
+<a class="sub" href="#gen.wrap_aspect">wrap_aspect</a>
 <a class="sub" href="#gen.Case">Case</a>
 <a class="sub" href="#gen.Decl">Decl</a>
 <a class="sub" href="#gen.Field">Field</a>
+<a class="sub" href="#gen.ImplView">ImplView</a>
+<a class="sub" href="#gen.LintFinding">LintFinding</a>
 <a class="sub" href="#gen.Param">Param</a>
 <a class="sub" href="#gen.Pass">Pass</a>
 <a class="sub" href="#gen.Shape">Shape</a>
+<a class="sub" href="#gen.TraitMethod">TraitMethod</a>
+<a class="sub" href="#gen.TraitView">TraitView</a>
 <a class="sub" href="#gen.Generator">Generator</a>
+<a class="sub" href="#gen.LintRule">LintRule</a>
 <a class="sub" href="#gen.Refused">Refused</a>
 </div>
 <div class="group"><h4>cli</h4>
@@ -186,6 +197,15 @@ inspect(
 @quote.join([a, b]).to_string(),
 content=&quot;///|\nfn a() -&gt; Unit {\n  ()\n}\n\n///|\nfn b() -&gt; Unit {\n  ()\n}\n&quot;,
 )</code></pre></div>
+</div>
+<div class="entry kind-value" id="quote.pat">
+<div class="sig">pub fn pat(StringView) -&gt; Template <a class="anchor" href="#quote.pat" aria-label="Link to pat">#</a></div>
+<div class="desc"><p>A template of one match pattern, for splicing into <code>$pattern</code> holes inside <code>match</code> arms or <code>let</code> destructuring patterns.</p>
+<pre data-lang="moonbit"><code>let p = @quote.pat(&quot;Some(($a, $b))&quot;)
+.set(&quot;a&quot;, @quote.ident(&quot;x&quot;))
+.set(&quot;b&quot;, @quote.ident(&quot;y&quot;))
+.render()
+inspect(p.to_string(), content=&quot;Some((x, y))&quot;)</code></pre></div>
 </div>
 <div class="entry kind-value" id="quote.string">
 <div class="sig">pub fn string(StringView) -&gt; Code <a class="anchor" href="#quote.string" aria-label="Link to string">#</a></div>
@@ -549,7 +569,14 @@ inspect(refused, content=&quot;1:1: path takes a string\n1:1: there is no extra&
 <div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
 </div>
 </div>
-
+<h3 class="group-head" id="attr-traits">Traits</h3>
+<div class="entry kind-type" id="attr.FromAttr">
+<div class="sig">pub(open) trait FromAttr { <a class="anchor" href="#attr.FromAttr" aria-label="Link to FromAttr">#</a></div>
+<div class="desc"><p>Declarative typed binding from a raw <code>#lib.name(...)</code> attribute to a domain configuration value, following the Rust <code>darling</code> / <code>zyn</code> pattern.</p></div>
+<div class="entry kind-value nested" id="attr.FromAttr.from_attr">
+<div class="sig">fn from_attr(@attribute.Attribute, String) -&gt; Self raise Refused <a class="anchor" href="#attr.FromAttr.from_attr" aria-label="Link to FromAttr::from_attr">#</a></div>
+</div>
+</div>
 <h3 class="group-head" id="attr-errors">Errors</h3>
 <div class="entry kind-error" id="attr.Refused">
 <div class="sig">pub(all) suberror Refused { <a class="anchor" href="#attr.Refused" aria-label="Link to Refused">#</a></div>
@@ -603,13 +630,29 @@ abort(&quot;a struct&quot;)
 inspect(name, content=&quot;Point&quot;)
 inspect(fields.map(f =&gt; f.name).join(&quot;, &quot;), content=&quot;x, y&quot;)</code></pre></div>
 </div>
+<div class="entry kind-value" id="gen.read_impls">
+<div class="sig">pub fn read_impls(ArrayView[Decl]) -&gt; Array[ImplView] <a class="anchor" href="#gen.read_impls" aria-label="Link to read_impls">#</a></div>
+<div class="desc"><p>Extract every <code>ImplView</code> from <code>decls</code>, in source order.</p></div>
+</div>
+<div class="entry kind-value" id="gen.read_traits">
+<div class="sig">pub fn read_traits(ArrayView[Decl]) -&gt; Array[TraitView] <a class="anchor" href="#gen.read_traits" aria-label="Link to read_traits">#</a></div>
+<div class="desc"><p>Extract every <code>TraitView</code> from <code>decls</code>, in source order.</p></div>
+</div>
 <div class="entry kind-value" id="gen.render">
 <div class="sig">pub fn render(&amp;Generator, Array[(String, String)]) -&gt; String raise <a class="anchor" href="#gen.render" aria-label="Link to render">#</a></div>
 <div class="desc"><p>The file a generator writes for <code>inputs</code>: a one-line header naming the generator and the inputs, then the code. The same inputs give the same bytes, so a check can compare them.</p></div>
 </div>
+<div class="entry kind-value" id="gen.run_lints">
+<div class="sig">pub fn run_lints(ArrayView[&amp;LintRule], ArrayView[Decl]) -&gt; Array[LintFinding] <a class="anchor" href="#gen.run_lints" aria-label="Link to run_lints">#</a></div>
+<div class="desc"><p>Run every lint rule in <code>rules</code> over <code>decls</code> and collect findings in order.</p></div>
+</div>
 <div class="entry kind-value" id="gen.type_args">
 <div class="sig">pub fn type_args(StringView) -&gt; (String, Array[String])? <a class="anchor" href="#gen.type_args" aria-label="Link to type_args">#</a></div>
 <div class="desc"><p><code>Name[A, B]</code> as its name and its arguments; a comma inside nested brackets stays with its argument. <code>None</code> for a type without arguments.</p></div>
+</div>
+<div class="entry kind-value" id="gen.wrap_aspect">
+<div class="sig">pub fn wrap_aspect(Decl, String, before? : @quote.Code, after? : @quote.Code) -&gt; @quote.Code raise <a class="anchor" href="#gen.wrap_aspect" aria-label="Link to wrap_aspect">#</a></div>
+<div class="desc"><p>Generate a compile-time aspect wrapper function (<code>#aspect.wrap</code>) around a <code>Decl::Func</code>, invoking optional <code>before</code> and <code>after</code> hook statements while preserving parameter passing, <code>async</code>, visibility, return type and <code>raise</code>.</p></div>
 </div>
 <h3 class="group-head" id="gen-types">Types</h3>
 <div class="entry kind-type" id="gen.Case">
@@ -634,6 +677,14 @@ inspect(fields.map(f =&gt; f.name).join(&quot;, &quot;), content=&quot;x, y&quot
 <li><span class="pname">Func(owner~ : String?, name~ : String, params~ : Array[Param], returns~ : String?, is_async~ : Bool, attrs~ : @list.List[@attribute.Attribute], public~ : Bool, file~ : String, raw~ : @syntax.Impl)</span></li>
 <li><span class="pname">Other(file~ : String, attrs~ : @list.List[@attribute.Attribute], raw~ : @syntax.Impl)</span> — Anything else, with the annotations on it: a tuple struct is here, since <code>Struct</code> covers the record case only, and so is an <code>impl</code> or a <code>trait</code>.</li>
 </ul>
+<div class="entry kind-value nested" id="gen.Decl.as_impl">
+<div class="sig">pub fn Decl::as_impl(Self) -&gt; ImplView? <a class="anchor" href="#gen.Decl.as_impl" aria-label="Link to Decl::as_impl">#</a></div>
+<div class="desc"><p>Project a <code>Decl</code> into an <code>ImplView</code> when its underlying AST is a <code>TopImpl</code> or <code>TopImplRelation</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.Decl.as_trait">
+<div class="sig">pub fn Decl::as_trait(Self) -&gt; TraitView? <a class="anchor" href="#gen.Decl.as_trait" aria-label="Link to Decl::as_trait">#</a></div>
+<div class="desc"><p>Project a <code>Decl</code> into a <code>TraitView</code> when its underlying AST is a <code>TopTrait</code>.</p></div>
+</div>
 <div class="entry kind-value nested" id="gen.Decl.attrs">
 <div class="sig">pub fn Decl::attrs(Self) -&gt; @list.List[@attribute.Attribute] <a class="anchor" href="#gen.Decl.attrs" aria-label="Link to Decl::attrs">#</a></div>
 <div class="desc"><p>The annotations on a declaration, whatever the view makes of its body.</p>
@@ -710,6 +761,50 @@ content=&quot;tuple of 3&quot;,
 <div class="entry kind-value nested" id="gen.Field.to_repr">
 <div class="sig">pub fn Field::to_repr(Self) -&gt; @debug.Repr <a class="anchor" href="#gen.Field.to_repr" aria-label="Link to Field::to_repr">#</a></div>
 <div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="gen.ImplView">
+<div class="sig">pub(all) struct ImplView { <a class="anchor" href="#gen.ImplView" aria-label="Link to ImplView">#</a></div>
+<div class="desc"><p>Non-breaking structured reflection view of an <code>impl</code> declaration read off <code>Decl::Other</code> without modifying <code>Decl</code>&#x27;s enum constructors.</p></div>
+<ul class="params">
+<li><span class="pname">trait_name</span> : String?</li>
+<li><span class="pname">self_ty</span> : String</li>
+<li><span class="pname">method_name</span> : String?</li>
+<li><span class="pname">params</span> : Array[Param]</li>
+<li><span class="pname">returns</span> : String?</li>
+<li><span class="pname">public</span> : Bool</li>
+<li><span class="pname">attrs</span> : @list.List[@attribute.Attribute]</li>
+<li><span class="pname">file</span> : String</li>
+</ul>
+</div>
+<div class="entry kind-type" id="gen.LintFinding">
+<div class="sig">pub(all) struct LintFinding { <a class="anchor" href="#gen.LintFinding" aria-label="Link to LintFinding">#</a></div>
+<div class="desc"><p>One static analysis finding emitted by a <code>LintRule</code>.</p></div>
+<ul class="params">
+<li><span class="pname">rule</span> : String</li>
+<li><span class="pname">file</span> : String</li>
+<li><span class="pname">name</span> : String</li>
+<li><span class="pname">message</span> : String</li>
+</ul>
+<div class="entry kind-value nested" id="gen.LintFinding.equal">
+<div class="sig">pub fn LintFinding::equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.LintFinding.equal" aria-label="Link to LintFinding::equal">#</a></div>
+<div class="desc"><p>Whether two values are equal, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.LintFinding.not_equal">
+<div class="sig">pub fn LintFinding::not_equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.LintFinding.not_equal" aria-label="Link to LintFinding::not_equal">#</a></div>
+<div class="desc"><p>Whether two values differ, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.LintFinding.output">
+<div class="sig">pub fn LintFinding::output(Self, &amp;Logger) -&gt; Unit <a class="anchor" href="#gen.LintFinding.output" aria-label="Link to LintFinding::output">#</a></div>
+<div class="desc"><p>Writes the value to a logger, as &lt;code&gt;Show&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.LintFinding.to_repr">
+<div class="sig">pub fn LintFinding::to_repr(Self) -&gt; @debug.Repr <a class="anchor" href="#gen.LintFinding.to_repr" aria-label="Link to LintFinding::to_repr">#</a></div>
+<div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.LintFinding.to_string">
+<div class="sig">pub fn LintFinding::to_string(Self) -&gt; String <a class="anchor" href="#gen.LintFinding.to_string" aria-label="Link to LintFinding::to_string">#</a></div>
+<div class="desc"><p>The value as a string, as &lt;code&gt;Show&lt;/code&gt; defines it.</p></div>
 </div>
 </div>
 <div class="entry kind-type" id="gen.Param">
@@ -807,6 +902,29 @@ content=&quot;empty, tuple of 1, tuple of 2, record of 2&quot;,
 <div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
 </div>
 </div>
+<div class="entry kind-type" id="gen.TraitMethod">
+<div class="sig">pub(all) struct TraitMethod { <a class="anchor" href="#gen.TraitMethod" aria-label="Link to TraitMethod">#</a></div>
+<div class="desc"><p>One method signature inside a <code>trait</code> declaration.</p></div>
+<ul class="params">
+<li><span class="pname">name</span> : String</li>
+<li><span class="pname">params</span> : Array[Param]</li>
+<li><span class="pname">returns</span> : String?</li>
+<li><span class="pname">has_default</span> : Bool</li>
+</ul>
+</div>
+<div class="entry kind-type" id="gen.TraitView">
+<div class="sig">pub(all) struct TraitView { <a class="anchor" href="#gen.TraitView" aria-label="Link to TraitView">#</a></div>
+<div class="desc"><p>Non-breaking structured reflection view of a <code>trait</code> declaration read off <code>Decl::Other</code> without modifying <code>Decl</code>&#x27;s enum constructors.</p></div>
+<ul class="params">
+<li><span class="pname">name</span> : String</li>
+<li><span class="pname">supers</span> : Array[String]</li>
+<li><span class="pname">methods</span> : Array[TraitMethod]</li>
+<li><span class="pname">public</span> : Bool</li>
+<li><span class="pname">open</span> : Bool</li>
+<li><span class="pname">attrs</span> : @list.List[@attribute.Attribute]</li>
+<li><span class="pname">file</span> : String</li>
+</ul>
+</div>
 <h3 class="group-head" id="gen-traits">Traits</h3>
 <div class="entry kind-type" id="gen.Generator">
 <div class="sig">pub(open) trait Generator { <a class="anchor" href="#gen.Generator" aria-label="Link to Generator">#</a></div>
@@ -818,6 +936,16 @@ content=&quot;empty, tuple of 1, tuple of 2, record of 2&quot;,
 <div class="entry kind-value nested" id="gen.Generator.name">
 <div class="sig">fn name(Self) -&gt; String <a class="anchor" href="#gen.Generator.name" aria-label="Link to Generator::name">#</a></div>
 <div class="desc"><p>Short and stable: it goes in the header of every file it writes.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="gen.LintRule">
+<div class="sig">pub(open) trait LintRule { <a class="anchor" href="#gen.LintRule" aria-label="Link to LintRule">#</a></div>
+<div class="desc"><p>Open static AST lint contract: implement <code>check</code> to inspect parsed declarations and report findings without mutating user source.</p></div>
+<div class="entry kind-value nested" id="gen.LintRule.check">
+<div class="sig">fn check(Self, ArrayView[Decl]) -&gt; Array[LintFinding] <a class="anchor" href="#gen.LintRule.check" aria-label="Link to LintRule::check">#</a></div>
+</div>
+<div class="entry kind-value nested" id="gen.LintRule.name">
+<div class="sig">fn name(Self) -&gt; String <a class="anchor" href="#gen.LintRule.name" aria-label="Link to LintRule::name">#</a></div>
 </div>
 </div>
 <h3 class="group-head" id="gen-errors">Errors</h3>
