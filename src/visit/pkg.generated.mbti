@@ -1,0 +1,49 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonast/visit"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/parser/syntax",
+}
+
+// Values
+pub fn[F : Folder] fold_all(F, @list.List[@syntax.Impl]) -> @list.List[@syntax.Impl]
+
+pub fn[F : Folder] fold_expr_children(F, @syntax.Expr) -> @syntax.Expr
+
+pub fn[F : Folder] fold_impl_children(F, @syntax.Impl) -> @syntax.Impl
+
+pub fn[F : Folder] fold_pat_children(F, @syntax.Pattern) -> @syntax.Pattern
+
+pub fn[F : Folder] fold_type_children(F, @syntax.Type) -> @syntax.Type
+
+pub fn[V : Visitor] visit_all(V, @list.List[@syntax.Impl]) -> Unit
+
+pub fn[V : Visitor] walk_expr(V, @syntax.Expr) -> Unit
+
+pub fn[V : Visitor] walk_impl(V, @syntax.Impl) -> Unit
+
+pub fn[V : Visitor] walk_pat(V, @syntax.Pattern) -> Unit
+
+pub fn[V : Visitor] walk_type(V, @syntax.Type) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
+pub(open) trait Folder {
+  fn fold_impl(Self, @syntax.Impl) -> @syntax.Impl = _
+  fn fold_expr(Self, @syntax.Expr) -> @syntax.Expr = _
+  fn fold_pat(Self, @syntax.Pattern) -> @syntax.Pattern = _
+  fn fold_type(Self, @syntax.Type) -> @syntax.Type = _
+}
+
+pub(open) trait Visitor {
+  fn visit_impl(Self, @syntax.Impl) -> Unit = _
+  fn visit_expr(Self, @syntax.Expr) -> Unit = _
+  fn visit_pat(Self, @syntax.Pattern) -> Unit = _
+  fn visit_type(Self, @syntax.Type) -> Unit = _
+}

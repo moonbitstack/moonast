@@ -103,9 +103,13 @@ jobs:
 
       - name: AST, attr, quote, and schema conformance
         run: |
+          moon test --target all -p moonbitstack/moonast
           moon test --target all -p moonbitstack/moonast/attr
           moon test --target all -p moonbitstack/moonast/gen
           moon test --target all -p moonbitstack/moonast/quote
+          moon test --target all -p moonbitstack/moonast/visit
+          moon test --target all -p moonbitstack/moonast/derive
+          moon test --target all -p moonbitstack/moonast/laws
           moon test --target native -p moonbitstack/moonast/cli
 
       - name: install system deps (z3)

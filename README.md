@@ -391,6 +391,56 @@ assert_eq(
 | Item | Takes | Gives |
 |:--|:--|:--|
 | `run(generator, args)` | a generator, `[-C <dir>] <inputs...> -o <output> [--check]` | writes the file, or refuses when it is stale |
+| `run_with(generator, args, config?, ...)` | generator, CLI args, `@moonknob.Merge` `GenConfig` & flat overrides | runs with syntax verification, `DigestCache` skip-write, and `--out-dir` multi-file output |
+| `gen_config(...)`, `resolve_config(...)` | preset defaults + record + flat knobs | merged `GenConfig` (`Preset < Config < Flat`) |
+| `DigestCache`, `content_digest`, `inputs_digest` | output path, LF-normalized text | deterministic content digest that skips unchanged writes to preserve `mtime` |
+
+### `moonast` (root facade), `moonast/visit`, `moonast/derive`, and `moonast/laws`
+
+Import `moonbitstack/moonast` directly for a zero-I/O, zero-`async` four-target facade that
+re-exports `attr`, `quote`, `gen`, `visit`, and `derive` without pulling in `moonast/cli`.
+
+- **`moonast/attr` sub-span value parsers**: `Args::int`, `Args::int64` (decimal, negative,
+  `0x` hex, `0b` binary, `0o` octal, `_` separators), `Args::double`, `Args::list`, and
+  `Args::type_expr` add the attribute string's starting column offset so syntax errors point
+  directly at the offending character.
+- **`moonast/quote` literals, generic lists & guards**: `int64`, `uint`, `uint64`, `double`,
+  `char`, variadic generic lists `[$T*]`, match guards (`if $cond` and variadic `if $guards*`),
+  and printer-layer fidelity healing for `let mut x : T = v` alongside `declare fn`.
+- **`moonast/gen` views, aspects & verification**: `SuberrorView`, `TypeAliasView`, `ConstView`,
+  `Decl::type_params`, `Decl::doc`, `Decl::field_docs`, `Decl::span`, `Decl::field_spans`,
+  `verify_generated_syntax`, `verify_generated_source`, `OriginMap`, `diff_stale`,
+  `CompositeGenerator`, and multi-layer `#aspect.wrap(around="...", order="...")` Kleisli onion
+  generation via `AspectGenerator` / `wrap_onion`.
+- **`moonast/visit`**: `Visitor` (`walk_impl`/`walk_expr`/`walk_pat`/`walk_type`) and pure
+  immutable `Folder` (`fold_impl_children`/`fold_expr_children`/`fold_pat_children`/`fold_type_children`).
+- **`moonast/derive`**: `DeriveInput`, `Deriver`, `impl_header_with_bounds`, `map_fields`,
+  `fold_fields`, `match_variants`, self-hosting `AttrDeriveGenerator` (`#ast.attr`), and
+  `KnobDeriveGenerator` (`#knob.config`) emitting `KnobSchema`, `Mergeable`, and flat `resolve`.
+- **`moonast/laws`**: 6 Z3-verified theorems checked by `moon prove src/laws`.
+
+```moonbit
+let reg_src =
+  #|#reg.field(offset="0x20")
+  #|pub struct Status {
+  #|  ready : Bool
+  #|}
+let reg_decls = @moonast.read("reg.mbt", reg_src)
+guard @moonast.find(reg_decls[0].attrs(), "reg.field") is Some(reg_attr) else {
+  abort("annotated")
+}
+let reg_args = @moonast.Spec::new("reg.field")
+  .required("offset", Str)
+  .bind(reg_attr, file="reg.mbt")
+assert_eq(reg_args.int64("offset"), Some(32L))
+guard @moonast.DeriveInput::from_decl(reg_decls[0]) is Some(reg_in) else {
+  abort("struct input")
+}
+assert_eq(
+  @moonast.impl_header_with_bounds(reg_in, "Show"),
+  "pub impl Show for Status",
+)
+```
 
 ## Holes
 

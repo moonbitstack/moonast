@@ -3,9 +3,7 @@
 import {
   "moonbitlang/parser",
   "moonbitlang/parser/attribute",
-  "moonbitlang/core/list",
-}
-
-import {
   "moonbitlang/parser/syntax",
-} for "test"
+  "moonbitlang/core/list",
+  "moonbitlang/core/string",
+}

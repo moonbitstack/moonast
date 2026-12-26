@@ -1,0 +1,69 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonast/derive"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/parser/attribute",
+  "moonbitstack/moonast/gen",
+  "moonbitstack/moonast/quote",
+}
+
+// Values
+pub fn fold_fields(ArrayView[@gen.Field], @quote.Code, (@quote.Code, @gen.Field, Int32) -> @quote.Code raise) -> @quote.Code raise
+
+pub fn impl_header_with_bounds(DeriveInput, String, extra_bounds? : Array[String], method_name? : String) -> String
+
+pub fn map_fields(ArrayView[@gen.Field], (@gen.Field, Int32) -> @quote.Code raise) -> Array[@quote.Code] raise
+
+pub fn match_variants(String, ArrayView[@gen.Case], (@gen.Case, Int32) -> @quote.Code raise, bind_prefix? : String) -> @quote.Code raise
+
+pub fn record_literal(String, Array[(String, @quote.Code)]) -> @quote.Code raise
+
+pub fn run_deriver(&Deriver, Array[@gen.Decl]) -> @quote.Code raise
+
+pub fn tuple_binds(Int32, prefix? : String) -> Array[String]
+
+pub fn variant_bindings(@gen.Case, bind_prefix? : String) -> Array[(String, String)]
+
+pub fn variant_pattern(@gen.Case, bind_prefix? : String) -> @quote.Code raise
+
+pub fn with_type_bounds(ArrayView[String], ArrayView[String]) -> String
+
+// Errors
+
+// Types and methods
+pub struct AttrDeriveGenerator {
+}
+pub fn AttrDeriveGenerator::new() -> Self
+pub impl Deriver for AttrDeriveGenerator
+pub impl @gen.Generator for AttrDeriveGenerator
+
+pub(all) struct DeriveInput {
+  name : String
+  params : Array[String]
+  public : Bool
+  shape : @gen.Shape
+  doc : String
+  span : @gen.DeclSpan
+  attrs : @list.List[@attribute.Attribute]
+  file : String
+  decl : @gen.Decl
+}
+pub fn DeriveInput::cases(Self) -> Array[@gen.Case]
+pub fn DeriveInput::fields(Self) -> Array[@gen.Field]
+pub fn DeriveInput::from_decl(@gen.Decl) -> Self?
+pub fn DeriveInput::self_type(Self) -> String
+
+pub struct KnobDeriveGenerator {
+}
+pub fn KnobDeriveGenerator::new() -> Self
+pub impl Deriver for KnobDeriveGenerator
+pub impl @gen.Generator for KnobDeriveGenerator
+
+// Type aliases
+
+// Traits
+pub(open) trait Deriver {
+  fn attr_name(Self) -> String
+  fn expand(Self, DeriveInput) -> @quote.Code raise
+}

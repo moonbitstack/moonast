@@ -1,0 +1,14 @@
+// Zero-I/O root facade of moonast: re-exports the high-frequency types,
+// traits and helpers from `attr`, `quote`, `gen`, `visit` and `derive` across
+// all four targets without pulling in `moonast/cli` or `moonbitlang/async`.
+import {
+  "moonbitstack/moonast/attr",
+  "moonbitstack/moonast/quote",
+  "moonbitstack/moonast/gen",
+  "moonbitstack/moonast/visit",
+  "moonbitstack/moonast/derive",
+}
+
+import {
+  "moonbitlang/parser",
+} for "test"

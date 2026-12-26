@@ -1,6 +1,6 @@
 name = "moonbitstack/moonast"
 
-version = "0.5.0"
+version = "0.6.0"
 
 readme = "README.md"
 
@@ -26,10 +26,22 @@ keywords = [
   "annotations",
   "metaprogramming",
   "quote",
+  "quasiquote",
   "syntax-tree",
   "parser",
   "syn",
-  "quote",
+  "darling",
+  "ppxlib",
+  "libcst",
+  "scalameta",
+  "visitor",
+  "folder",
+  "ast-transform",
+  "aspect",
+  "aop",
+  "lint",
+  "static-analysis",
+  "generation-gap",
   "rust-proc-macro",
 ]
 
@@ -38,6 +50,7 @@ description = "Code generation for MoonBit from annotated declarations."
 import {
   "moonbitlang/parser@0.4.9",
   "moonbitlang/async@0.22.11",
+  "moonbitstack/moonknob@0.5.0",
 }
 
 source = "src"

@@ -140,6 +140,7 @@ pub fn malformed(
 /// Declarative typed binding from a raw `#lib.name(...)` attribute to a domain
 /// configuration value, following the Rust `darling` / `zyn` pattern.
 pub(open) trait FromAttr {
+  /// Decode one raw `@attribute.Attribute` read from `file` into `Self`.
   fn from_attr(@attribute.Attribute, String) -> Self raise Refused
 }
 

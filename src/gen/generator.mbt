@@ -41,3 +41,34 @@ fn base(path : String) -> String {
       }
   }
 }
+
+///|
+/// Composes multiple independent `Generator` values into a single pass over the
+/// parsed declarations, concatenating their emitted declarations in order.
+struct CompositeGenerator {
+  label : String
+  generators : Array[&Generator]
+}
+
+///|
+/// Create a `CompositeGenerator` with header `name` running `generators` in order.
+pub fn CompositeGenerator::new(
+  name : String,
+  generators : Array[&Generator],
+) -> CompositeGenerator {
+  { label: name, generators: generators.copy(), }
+}
+
+///|
+pub impl Generator for CompositeGenerator with fn name(self) {
+  self.label
+}
+
+///|
+pub impl Generator for CompositeGenerator with fn generate(self, decls) {
+  let out : Array[@quote.Code] = []
+  for gen in self.generators {
+    out.push(gen.generate(decls))
+  }
+  @quote.join(out)
+}

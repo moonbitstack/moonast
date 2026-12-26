@@ -8,11 +8,11 @@ priv struct Hole {
 ///|
 /// The identifier a hole stands as while the template is parsed. Its case follows
 /// the hole's, because the grammar decides by case whether a position takes a
-/// type or constructor (upper) or a value or binder (lower); a list hole always
-/// stands where an expression does.
+/// type or constructor (upper) or a value or binder (lower); uppercase list holes
+/// such as `$T*` keep their case so they parse inside generic parameter lists.
 fn placeholder(hole : Hole) -> String {
   let upper = hole.name.get_char(0) is Some('A'..<='Z')
-  if upper && !hole.many {
+  if upper {
     "Moonast__" + hole.name
   } else {
     "moonast__" + hole.name

@@ -1,0 +1,13 @@
+// Derive code generation combinators for product/sum types, self-hosting
+// `#ast.attr` bindings, and `#knob.config` schema/merge derivation.
+import {
+  "moonbitstack/moonast/attr",
+  "moonbitstack/moonast/quote",
+  "moonbitstack/moonast/gen",
+  "moonbitlang/core/list",
+  "moonbitlang/parser/attribute",
+}
+
+import {
+  "moonbitstack/moonknob",
+} for "test"

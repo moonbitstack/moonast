@@ -168,3 +168,221 @@ fn unwrap_pat(case_text : String) -> String {
     None => trimmed
   }
 }
+
+///|
+/// The cases of a printed `match`, one per line, without the `match` that gives
+/// them their layout.
+fn uncase(text : String) -> String {
+  let lines = text.split("\n").map(l => l.to_owned()).to_array()
+  guard lines.length() > 2 else { return "" }
+  dedent(lines[1:lines.length() - 1])
+}
+
+///|
+/// The fields of a printed record, without its braces: on one line when the
+/// printer kept them there, one per line when it did not.
+fn unfield(text : String) -> String {
+  if text.has_prefix("{ ") && text.has_suffix(" }") && text.length() > 3 {
+    return without_last_comma(text[2:text.length() - 2].to_owned())
+  }
+  let lines = text.split("\n").map(l => l.to_owned()).to_array()
+  guard lines.length() > 2 else { return "" }
+  without_last_comma(dedent(lines[1:lines.length() - 1]))
+}
+
+///|
+/// The printer writes a comma after every field, `{ x: 1, }`; the list a reader
+/// gets back reads better without the one at the end.
+fn without_last_comma(text : String) -> String {
+  if text.has_suffix(",") {
+    text[:text.length() - 1].to_owned()
+  } else {
+    text
+  }
+}
+
+///|
+/// Lines that stood one level inside braces, as they read one level out.
+fn dedent(lines : ArrayView[String]) -> String {
+  let out = []
+  for line in lines {
+    out.push(if line.has_prefix("  ") { line[2:].to_owned() } else { line })
+  }
+  out.join("\n")
+}
+
+///|
+/// The printer writes a `declare fn` as a `fn` with no body, which does not
+/// compile, and older formatters could drop `mut` or the type annotation on
+/// `let mut x : T = v`; this heals both in the printer layer.
+fn print_items(impls : @list.List[@syntax.Impl]) -> String {
+  let raw = if !impls.iter().any(declared) {
+    @fmt.format(@fmt.impls_to_string(impls))
+  } else {
+    let out = StringBuilder()
+    for one in impls {
+      let text = @fmt.format(@fmt.impls_to_string(@list.singleton(one)))
+      out.write_string(if declared(one) { with_declare(text) } else { text })
+    }
+    out.to_string()
+  }
+  heal_let_mut(raw, collect_let_muts(impls))
+}
+
+///|
+fn declared(one : @syntax.Impl) -> Bool {
+  one is TopFuncDef(decl_body=DeclNone, ..)
+}
+
+///|
+/// `text` with `declare` before the line its function starts on, below any `///` above it.
+fn with_declare(text : String) -> String {
+  let lines = text.split("\n").map(l => l.to_owned()).to_array()
+  for i, line in lines {
+    if !line.has_prefix("//") && !line.has_prefix("#") && line != "" {
+      lines[i] = "declare " + line
+      break
+    }
+  }
+  lines.join("\n")
+}
+
+///|
+priv struct LetMutCollector {
+  bindings : Array[(String, String?)]
+}
+
+///|
+fn render_type_ast(ty : @syntax.Type) -> String {
+  match ty {
+    Any(..) => "_"
+    Name(constr_id~, tys~, ..) => {
+      let base = match constr_id.id {
+        Ident(name~) => name
+        Dot(pkg~, id~) => "@" + pkg + "." + id
+      }
+      if tys.is_empty() {
+        base
+      } else {
+        base + "[" + tys.iter().map(render_type_ast).collect().join(", ") + "]"
+      }
+    }
+    Option(ty~, ..) => render_type_ast(ty) + "?"
+    Tuple(tys~, ..) =>
+      "(" + tys.iter().map(render_type_ast).collect().join(", ") + ")"
+    Object(constr_id) =>
+      "&" +
+      (match constr_id.id {
+        Ident(name~) => name
+        Dot(pkg~, id~) => "@" + pkg + "." + id
+      })
+    Arrow(args~, res~, is_async~, ..) => {
+      let prefix = if is_async is Some(_) { "async " } else { "" }
+      prefix +
+      "(" +
+      args.iter().map(render_type_ast).collect().join(", ") +
+      ") -> " +
+      render_type_ast(res)
+    }
+  }
+}
+
+///|
+impl @syntax.IterVisitor for LetMutCollector with fn visit_Expr_LetMut(
+  self,
+  binder~,
+  ty~,
+  expr~,
+  body~,
+  loc~,
+) {
+  self.bindings.push((binder.name, ty.map(render_type_ast)))
+  @syntax.IterVisitor::visit_Expr_LetMut(
+    @syntax.IterVisitor::base(self),
+    binder~,
+    ty~,
+    expr~,
+    body~,
+    loc~,
+  )
+}
+
+///|
+fn collect_let_muts(
+  impls : @list.List[@syntax.Impl],
+) -> Array[(String, String?)] {
+  let collector : LetMutCollector = { bindings: [], }
+  for item in impls {
+    @syntax.IterVisitor::visit_Impl(collector, item)
+  }
+  collector.bindings
+}
+
+///|
+fn starts_binding(trimmed : String, prefix : String) -> Bool {
+  guard trimmed.has_prefix(prefix) else { return false }
+  match trimmed.get_char(prefix.length()) {
+    Some(' ') | Some(':') | Some('=') => true
+    _ => false
+  }
+}
+
+///|
+/// Heal printer output so every `LetMut(binder, ty)` recorded in the AST keeps
+/// both `mut` and any explicit `: Type` annotation.
+fn heal_let_mut(text : String, bindings : Array[(String, String?)]) -> String {
+  guard !bindings.is_empty() else { return text }
+  let lines = text.split("\n").map(l => l.to_owned()).to_array()
+  let mut cursor = 0
+  for binding in bindings {
+    let (name, ty_opt) = binding
+    let mut_prefix = "let mut " + name
+    let plain_prefix = "let " + name
+    for idx in cursor..<lines.length() {
+      let line = lines[idx]
+      let trimmed = line.trim_start().to_owned()
+      let indent = line[:line.length() - trimmed.length()].to_owned()
+      if starts_binding(trimmed, mut_prefix) {
+        if ty_opt is Some(ty_str) && trimmed.find("=") is Some(eq) {
+          let lhs = trimmed[:eq].to_owned()
+          if !lhs.contains(":") {
+            lines[idx] = indent +
+              mut_prefix +
+              " : " +
+              ty_str +
+              " " +
+              trimmed[eq:].to_owned()
+          }
+        }
+        cursor = idx + 1
+        break
+      }
+      if starts_binding(trimmed, plain_prefix) {
+        match trimmed.find("=") {
+          Some(eq) => {
+            let lhs = trimmed[:eq].to_owned()
+            if lhs.contains(":") {
+              lines[idx] = indent + "let mut " + trimmed[4:].to_owned()
+            } else {
+              match ty_opt {
+                Some(ty_str) =>
+                  lines[idx] = indent +
+                    mut_prefix +
+                    " : " +
+                    ty_str +
+                    " " +
+                    trimmed[eq:].to_owned()
+                None =>
+                  lines[idx] = indent + "let mut " + trimmed[4:].to_owned()
+              }
+            }
+          }
+          None => lines[idx] = indent + "let mut " + trimmed[4:].to_owned()
+        }
+        cursor = idx + 1
+        break
+      }
+    }
+  }
+  lines.join("\n")
+}

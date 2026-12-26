@@ -45,6 +45,7 @@ struct Spec {
 }
 
 ///|
+/// Start a new parameter spec for the annotation called `name`.
 pub fn Spec::new(name : StringView) -> Spec {
   { name: name.to_owned(), params: [], }
 }
@@ -254,7 +255,13 @@ pub fn Spec::bind(
     guard all else { raise errors[0] }
     raise Several(errors~)
   }
-  { name: self.name, values, line, column, file, }
+  let offsets = scan_string_offsets(
+    attr.raw,
+    line,
+    column,
+    positionals.map(p => (p.key, p.many)),
+  )
+  { name: self.name, values, offsets, line, column, file, }
 }
 
 ///|

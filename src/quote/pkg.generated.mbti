@@ -16,6 +16,10 @@ pub fn bytes(StringView) -> Code
 
 pub fn cases(StringView) -> Template
 
+pub fn char(Char) -> Code
+
+pub fn double(Double) -> Code
+
 pub fn expr(StringView) -> Template
 
 pub fn fields(StringView) -> Template
@@ -23,6 +27,8 @@ pub fn fields(StringView) -> Template
 pub fn ident(StringView) -> Code raise Refused
 
 pub fn int(Int32) -> Code
+
+pub fn int64(Int64) -> Code
 
 pub fn items(StringView) -> Template
 
@@ -33,6 +39,10 @@ pub fn pat(StringView) -> Template
 pub fn string(StringView) -> Code
 
 pub fn ty(StringView) -> Template
+
+pub fn uint(UInt32) -> Code
+
+pub fn uint64(UInt64) -> Code
 
 // Errors
 #derive(@debug.Debug)

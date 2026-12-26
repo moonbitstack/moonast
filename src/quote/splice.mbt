@@ -23,81 +23,16 @@ fn long_ident(name : String) -> @syntax.LongIdent {
 }
 
 ///|
-/// A list with every list placeholder expanded into the expressions it was given.
-fn Splicer::expand(
-  self : Splicer,
-  exprs : @list.List[@syntax.Expr],
-) -> @list.List[@syntax.Expr] {
-  let out = []
-  for e in exprs {
-    match e {
-      Ident(id={ name: Ident(name~), .. }, ..) if self.manys.get(name)
-        is Some((hole, bodies)) =>
-        for body in bodies {
-          match body {
-            Expr(w) => out.push(expr_of(w))
-            Name(n) =>
-              out.push(
-                @syntax.Expr::Ident(
-                  id={ name: long_ident(n), loc: e.loc(), },
-                  loc=e.loc(),
-                ),
-              )
-            Text(t) =>
-              out.push(@syntax.Expr::Constant(c=String(escape(t)), loc=e.loc()))
-            _ => self.misfit(hole, "expressions")
-          }
-        }
-      _ => out.push(e)
+/// A name that is only ever a name: a binder, a label, a field, a qualified path.
+fn Splicer::rename(self : Splicer, name : String) -> String? {
+  guard self.ones.get(name) is Some((hole, body)) else { return None }
+  match body {
+    Name(n) if !n.has_prefix("@") => Some(n)
+    _ => {
+      self.misfit(hole, "a plain name")
+      None
     }
   }
-  @list.List(out)
-}
-
-///|
-/// The same for the arguments of a call: a field code fills the place where a
-/// labelled argument goes, since `label: value` and `label=value` are one field
-/// written for two positions.
-fn Splicer::expand_arguments(
-  self : Splicer,
-  args : @list.List[@syntax.Argument],
-) -> @list.List[@syntax.Argument] {
-  let out = []
-  for arg in args {
-    let fill = match (arg.kind, arg.value) {
-      (Positional, Ident(id={ name: Ident(name~), .. }, ..)) =>
-        self.manys.get(name)
-      _ => None
-    }
-    match fill {
-      None => out.push(arg)
-      Some((hole, bodies)) =>
-        for body in bodies {
-          match body {
-            Expr(w) => out.push({ value: expr_of(w), kind: Positional, })
-            Name(n) =>
-              out.push({
-                value: @syntax.Expr::Ident(
-                  id={ name: long_ident(n), loc: arg.value.loc(), },
-                  loc=arg.value.loc(),
-                ),
-                kind: Positional,
-              })
-            Text(t) =>
-              out.push({
-                value: Constant(c=String(escape(t)), loc=arg.value.loc()),
-                kind: Positional,
-              })
-            Fields(w) =>
-              for field in fields_of(w) {
-                out.push({ value: field.expr, kind: Labelled(field.label), })
-              }
-            _ => self.misfit(hole, "expressions or record fields")
-          }
-        }
-    }
-  }
-  @list.List(out)
 }
 
 ///|
@@ -166,12 +101,125 @@ impl @syntax.MapVisitor for Splicer with fn visit_Expr_Constr(
 }
 
 ///|
+/// Expand `$T*` type-argument list holes inside generic type applications or
+/// tuple types, e.g. `Pair[$T*]` or `($T*)`.
+fn Splicer::expand_types(
+  self : Splicer,
+  tys : @list.List[@syntax.Type],
+) -> @list.List[@syntax.Type] {
+  let out = []
+  for t in tys {
+    match t {
+      Name(constr_id={ id: Ident(name~), loc: cid_loc, }, tys=Empty, loc~) if self.manys.get(
+          name,
+        )
+        is Some((hole, bodies)) =>
+        for body in bodies {
+          match body {
+            Type(w) => out.push(type_of(w))
+            Name(n) =>
+              out.push(
+                @syntax.Type::Name(
+                  constr_id={ id: long_ident(n), loc: cid_loc, },
+                  tys=@list.List([]),
+                  loc~,
+                ),
+              )
+            _ => self.misfit(hole, "types")
+          }
+        }
+      _ => out.push(t)
+    }
+  }
+  @list.List(out)
+}
+
+///|
+/// Expand `$T*` holes inside generic type declaration parameter lists, e.g.
+/// `struct Box[$T*]`.
+fn Splicer::expand_type_decl_binders(
+  self : Splicer,
+  params : @list.List[@syntax.TypeDeclBinder],
+) -> @list.List[@syntax.TypeDeclBinder] {
+  let out = []
+  for p in params {
+    match p.name {
+      Some(name) if self.manys.get(name) is Some((hole, bodies)) =>
+        for body in bodies {
+          match body {
+            Name(n) if !n.has_prefix("@") =>
+              out.push(@syntax.TypeDeclBinder::{ name: Some(n), loc: p.loc, })
+            Type(w) =>
+              match type_of(w) {
+                Name(constr_id={ id: Ident(name=n), .. }, tys=Empty, ..) =>
+                  out.push(@syntax.TypeDeclBinder::{
+                    name: Some(n),
+                    loc: p.loc,
+                  })
+                _ => self.misfit(hole, "generic type parameter names")
+              }
+            _ => self.misfit(hole, "generic type parameter names")
+          }
+        }
+      _ => out.push(p)
+    }
+  }
+  @list.List(out)
+}
+
+///|
+/// Expand `$T*` holes inside function/impl quantifier lists, e.g.
+/// `fn[$T*] id(...)` or `impl[$T* : Show] Show for Box[$T*]`.
+fn Splicer::expand_type_var_binders(
+  self : Splicer,
+  params : @list.List[@syntax.TypeVarBinder],
+) -> @list.List[@syntax.TypeVarBinder] {
+  let out = []
+  for p in params {
+    match self.manys.get(p.name) {
+      Some((hole, bodies)) =>
+        for body in bodies {
+          match body {
+            Name(n) if !n.has_prefix("@") =>
+              out.push(@syntax.TypeVarBinder::{ ..p, name: n, })
+            Type(w) =>
+              match type_of(w) {
+                Name(constr_id={ id: Ident(name=n), .. }, tys=Empty, ..) =>
+                  out.push(@syntax.TypeVarBinder::{ ..p, name: n, })
+                _ => self.misfit(hole, "generic type parameter names")
+              }
+            _ => self.misfit(hole, "generic type parameter names")
+          }
+        }
+      None => out.push(p)
+    }
+  }
+  @list.List(out)
+}
+
+///|
 impl @syntax.MapVisitor for Splicer with fn visit_Type_Name(
   self,
   constr_id~,
   tys~,
   loc~,
 ) {
+  let tys = self.expand_types(tys)
+  if constr_id.id is Ident(name~) && tys.is_empty() && self.manys.contains(name) {
+    let expanded = self
+      .expand_types(@list.singleton(@syntax.Type::Name(constr_id~, tys~, loc~)))
+      .to_array()
+    return match expanded.length() {
+      0 =>
+        Name(
+          constr_id={ id: Ident(name="Unit"), loc: constr_id.loc, },
+          tys=@list.List([]),
+          loc~,
+        )
+      1 => expanded[0]
+      _ => Tuple(tys=@list.List(expanded), loc~)
+    }
+  }
   if constr_id.id is Ident(name~) && self.ones.get(name) is Some((hole, body)) {
     match body {
       Type(w) => return type_of(w)
@@ -191,16 +239,42 @@ impl @syntax.MapVisitor for Splicer with fn visit_Type_Name(
 }
 
 ///|
-/// A name that is only ever a name: a binder, a label, a field, a qualified path.
-fn Splicer::rename(self : Splicer, name : String) -> String? {
-  guard self.ones.get(name) is Some((hole, body)) else { return None }
-  match body {
-    Name(n) if !n.has_prefix("@") => Some(n)
-    _ => {
-      self.misfit(hole, "a plain name")
-      None
-    }
+impl @syntax.MapVisitor for Splicer with fn visit_Type_Tuple(self, tys~, loc~) {
+  @syntax.MapVisitor::visit_Type_Tuple(
+    @syntax.MapVisitorBase(self),
+    tys=self.expand_types(tys),
+    loc~,
+  )
+}
+
+///|
+impl @syntax.MapVisitor for Splicer with fn visit_TypeDecl(self, decl) {
+  let params = self.expand_type_decl_binders(decl.params)
+  @syntax.MapVisitor::visit_TypeDecl(@syntax.MapVisitorBase(self), {
+    ..decl,
+    params,
+  })
+}
+
+///|
+impl @syntax.MapVisitor for Splicer with fn visit_TypeDeclBinder(self, binder) {
+  match binder.name {
+    Some(name) =>
+      match self.rename(name) {
+        Some(n) => { ..binder, name: Some(n), }
+        None => binder
+      }
+    None => binder
   }
+}
+
+///|
+impl @syntax.MapVisitor for Splicer with fn visit_TypeVarBinder(self, binder) {
+  let binder = match self.rename(binder.name) {
+    Some(name) => { ..binder, name, }
+    None => binder
+  }
+  @syntax.MapVisitor::visit_TypeVarBinder(@syntax.MapVisitorBase(self), binder)
 }
 
 ///|
@@ -308,212 +382,4 @@ impl @syntax.MapVisitor for Splicer with fn visit_Constant(self, c) {
     }
   }
   String(out)
-}
-
-///|
-impl @syntax.MapVisitor for Splicer with fn visit_Expr_Array(
-  self,
-  exprs~,
-  is_iter~,
-  loc~,
-) {
-  @syntax.MapVisitor::visit_Expr_Array(
-    @syntax.MapVisitorBase(self),
-    exprs=self.expand(exprs),
-    is_iter~,
-    loc~,
-  )
-}
-
-///|
-impl @syntax.MapVisitor for Splicer with fn visit_Expr_Sequence(
-  self,
-  exprs~,
-  last_expr~,
-  loc~,
-) {
-  let given = exprs.to_array()
-  given.push(last_expr)
-  let items = self.expand(@list.List(given)).to_array()
-  let visited = items.map(e => @syntax.MapVisitor::visit_Expr(self, e))
-  chain(visited[:], Unit(loc~, faked=true))
-}
-
-///|
-/// A run of statements as one expression. A `let` binds the rest of its block, so
-/// the run folds from the right; one that ends in a `let` binds a unit, which is
-/// how the parser writes `let x = 1` on its own.
-fn chain(items : ArrayView[@syntax.Expr], base : @syntax.Expr) -> @syntax.Expr {
-  let plain = []
-  let mut i = 0
-  while i < items.length() && !binds(items[i]) {
-    plain.push(items[i])
-    i = i + 1
-  }
-  if i == items.length() {
-    guard plain.pop() is Some(last) else { return base }
-    guard !plain.is_empty() else { return last }
-    return Sequence(exprs=@list.List(plain), last_expr=last, loc=base.loc())
-  }
-  let tail = bind(items[i], chain(items[i + 1:], base))
-  guard !plain.is_empty() else { return tail }
-  Sequence(exprs=@list.List(plain), last_expr=tail, loc=base.loc())
-}
-
-///|
-/// Whether an expression introduces a binding, and so takes the rest of its block
-/// as its body.
-fn binds(expr : @syntax.Expr) -> Bool {
-  match expr {
-    Let(body=Unit(..), ..) | LetMut(body=Unit(..), ..) => true
-    _ => false
-  }
-}
-
-///|
-/// `head` with `tail` as the body it binds.
-fn bind(head : @syntax.Expr, tail : @syntax.Expr) -> @syntax.Expr {
-  match head {
-    Let(pattern~, expr~, ..) => Let(pattern~, expr~, body=tail, loc=head.loc())
-    LetMut(binder~, ty~, expr~, ..) =>
-      LetMut(binder~, ty~, expr~, body=tail, loc=head.loc())
-    _ => head
-  }
-}
-
-///|
-impl @syntax.MapVisitor for Splicer with fn visit_Expr_Apply(
-  self,
-  func~,
-  args~,
-  loc~,
-) {
-  @syntax.MapVisitor::visit_Expr_Apply(
-    @syntax.MapVisitorBase(self),
-    func~,
-    args=self.expand_arguments(args),
-    loc~,
-  )
-}
-
-///|
-/// A lone placeholder where a field stands is a punned field, `{ $fields* }` is
-/// `{ moonast__fields }`; that one field is where the list goes.
-fn Splicer::field_hole(self : Splicer, field : @syntax.FieldDef) -> String? {
-  guard field.expr is Ident(id={ name: Ident(name~), .. }, ..) else {
-    return None
-  }
-  guard field.label.name == name && self.manys.contains(name) else {
-    return None
-  }
-  Some(name)
-}
-
-///|
-/// A list of fields, expanded where a record's field list goes.
-fn Splicer::expand_fields(
-  self : Splicer,
-  fields : @list.List[@syntax.FieldDef],
-) -> @list.List[@syntax.FieldDef] {
-  let out = []
-  for field in fields {
-    match self.field_hole(field) {
-      None => out.push(field)
-      Some(name) => {
-        let (hole, bodies) = self.manys.get(name).unwrap()
-        for body in bodies {
-          match body {
-            Fields(w) =>
-              for one in fields_of(w) {
-                out.push(one)
-              }
-            _ => self.misfit(hole, "a list of record fields")
-          }
-        }
-      }
-    }
-  }
-  @list.List(out)
-}
-
-///|
-impl @syntax.MapVisitor for Splicer with fn visit_Expr_Record(
-  self,
-  type_name~,
-  fields~,
-  trailing~,
-  loc~,
-) {
-  @syntax.MapVisitor::visit_Expr_Record(
-    @syntax.MapVisitorBase(self),
-    type_name~,
-    fields=self.expand_fields(fields),
-    trailing~,
-    loc~,
-  )
-}
-
-///|
-impl @syntax.MapVisitor for Splicer with fn visit_Expr_RecordUpdate(
-  self,
-  type_name~,
-  record~,
-  fields~,
-  loc~,
-) {
-  @syntax.MapVisitor::visit_Expr_RecordUpdate(
-    @syntax.MapVisitorBase(self),
-    type_name~,
-    record~,
-    fields=self.expand_fields(fields),
-    loc~,
-  )
-}
-
-///|
-/// The placeholder a case list stands as: a case is never written without a body,
-/// so the hole takes `$cases* => ()` and the `()` goes with it.
-fn Splicer::case_hole(self : Splicer, case_ : @syntax.Case) -> String? {
-  guard case_.pattern is Var(binder) else { return None }
-  guard self.manys.get(binder.name) is Some((hole, _)) else { return None }
-  guard case_.guard_ is None && case_.body is Unit(..) else {
-    self.misfit(hole, "a case list, written `$\{hole}* => ()`")
-    return None
-  }
-  Some(binder.name)
-}
-
-///|
-impl @syntax.MapVisitor for Splicer with fn visit_Expr_Match(
-  self,
-  expr~,
-  cases~,
-  match_loc~,
-  loc~,
-) {
-  let out = []
-  for case_ in cases {
-    match self.case_hole(case_) {
-      None => out.push(case_)
-      Some(name) => {
-        let (hole, bodies) = self.manys.get(name).unwrap()
-        for body in bodies {
-          match body {
-            Cases(w) =>
-              for one in cases_of(w) {
-                out.push(one)
-              }
-            _ => self.misfit(hole, "a list of match cases")
-          }
-        }
-      }
-    }
-  }
-  @syntax.MapVisitor::visit_Expr_Match(
-    @syntax.MapVisitorBase(self),
-    expr~,
-    cases=@list.List(out),
-    match_loc~,
-    loc~,
-  )
 }

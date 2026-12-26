@@ -20,6 +20,7 @@ pub extend Value with Debug::{to_repr}
 pub struct Args {
   name : String
   priv values : Map[String, Array[Value]]
+  priv offsets : Map[String, (Int32, Int32)]
   line : Int32
   column : Int32
   /// The file the annotation stands in, as `bind` was told it; empty when it was
@@ -126,4 +127,143 @@ pub fn Args::bool(self : Args, key : StringView) -> Bool? {
     [Bool(b), ..] => Some(b)
     _ => None
   }
+}
+
+///|
+/// Scan raw attribute text starting at `(start_line, start_col)` and record the
+/// `(line, column)` of the first character inside the opening quote of each
+/// string argument, keyed by parameter name.
+fn scan_string_offsets(
+  raw : String,
+  start_line : Int32,
+  start_col : Int32,
+  positionals : Array[(String, Bool)],
+) -> Map[String, (Int32, Int32)] {
+  let offsets : Map[String, (Int32, Int32)] = Map([])
+  let chars = raw.to_array()
+  let len = chars.length()
+  let mut i = 0
+  let mut line = start_line
+  let mut col = start_col
+  fn advance(ch : Char) -> Unit {
+    if ch == '\n' {
+      line = line + 1
+      col = 1
+    } else {
+      col = col + 1
+    }
+    i = i + 1
+  }
+
+  fn skip_ws() -> Unit {
+    while i < len && is_ws(chars[i]) {
+      advance(chars[i])
+    }
+  }
+
+  fn skip_string() -> Unit {
+    if i < len && chars[i] == '"' {
+      advance(chars[i])
+      while i < len {
+        let c = chars[i]
+        advance(c)
+        if c == '\\' && i < len {
+          advance(chars[i])
+        } else if c == '"' {
+          break
+        }
+      }
+    }
+  }
+
+  fn skip_to_delim() -> Unit {
+    let mut depth = 0
+    while i < len {
+      let c = chars[i]
+      if c == '"' {
+        skip_string()
+      } else if c == '(' || c == '[' || c == '{' {
+        depth = depth + 1
+        advance(c)
+      } else if c == ')' || c == ']' || c == '}' {
+        if depth == 0 {
+          break
+        }
+        depth = depth - 1
+        advance(c)
+      } else if c == ',' && depth == 0 {
+        break
+      } else {
+        advance(c)
+      }
+    }
+  }
+
+  while i < len && chars[i] != '(' {
+    advance(chars[i])
+  }
+  guard i < len else { return offsets }
+  advance(chars[i])
+  let mut pos_idx = 0
+  fn next_positional_key() -> String? {
+    if pos_idx < positionals.length() {
+      let (k, many) = positionals[pos_idx]
+      if !many {
+        pos_idx = pos_idx + 1
+      }
+      Some(k)
+    } else {
+      match positionals.search_by(p => p.1) {
+        Some(idx) => Some(positionals[idx].0)
+        None => None
+      }
+    }
+  }
+
+  while i < len {
+    skip_ws()
+    if i >= len || chars[i] == ')' {
+      break
+    }
+    if chars[i] == ',' {
+      advance(chars[i])
+      continue
+    }
+    if chars[i] == '"' {
+      let content_pos = (line, col + 1)
+      if next_positional_key() is Some(key) && !offsets.contains(key) {
+        offsets[key] = content_pos
+      }
+      skip_string()
+      continue
+    }
+    if chars[i] is ('a'..<='z' | 'A'..<='Z' | '_') {
+      let ident_buf = StringBuilder()
+      while i < len && chars[i] is ('a'..<='z' | 'A'..<='Z' | '0'..<='9' | '_') {
+        ident_buf.write_char(chars[i])
+        advance(chars[i])
+      }
+      let key = ident_buf.to_string()
+      skip_ws()
+      if i < len && chars[i] == '=' {
+        advance(chars[i])
+        skip_ws()
+        if i < len && chars[i] == '"' {
+          if !offsets.contains(key) {
+            offsets[key] = (line, col + 1)
+          }
+          skip_string()
+        } else {
+          skip_to_delim()
+        }
+      } else {
+        ignore(next_positional_key())
+        skip_to_delim()
+      }
+      continue
+    }
+    ignore(next_positional_key())
+    skip_to_delim()
+  }
+  offsets
 }

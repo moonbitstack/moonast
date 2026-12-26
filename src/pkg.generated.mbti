@@ -1,0 +1,217 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonast"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/parser/attribute",
+  "moonbitlang/parser/syntax",
+  "moonbitstack/moonast/attr",
+  "moonbitstack/moonast/derive",
+  "moonbitstack/moonast/gen",
+  "moonbitstack/moonast/quote",
+  "moonbitstack/moonast/visit",
+}
+
+// Values
+pub fn all(@list.List[@attribute.Attribute], StringView) -> Array[@attribute.Attribute]
+
+pub fn[T : @attr.FromAttr] bind_attr(@attribute.Attribute, file? : String) -> T raise @attr.Refused
+
+pub fn bool(Bool) -> @quote.Code
+
+pub fn byte_array(StringView) -> @quote.Code
+
+pub fn bytes(StringView) -> @quote.Code
+
+pub fn cases(StringView) -> @quote.Template
+
+pub fn char(Char) -> @quote.Code
+
+pub fn diff_stale(String, String, output? : String) -> String
+
+pub fn double(Double) -> @quote.Code
+
+pub fn expr(StringView) -> @quote.Template
+
+pub fn fields(StringView) -> @quote.Template
+
+pub fn find(@list.List[@attribute.Attribute], StringView) -> @attribute.Attribute?
+
+pub fn[T : @attr.FromAttr] find_attr(@list.List[@attribute.Attribute], StringView, file? : String) -> T? raise @attr.Refused
+
+pub fn[F : @visit.Folder] fold_all(F, @list.List[@syntax.Impl]) -> @list.List[@syntax.Impl]
+
+pub fn[F : @visit.Folder] fold_expr_children(F, @syntax.Expr) -> @syntax.Expr
+
+pub fn fold_fields(ArrayView[@gen.Field], @quote.Code, (@quote.Code, @gen.Field, Int32) -> @quote.Code raise) -> @quote.Code raise
+
+pub fn[F : @visit.Folder] fold_impl_children(F, @syntax.Impl) -> @syntax.Impl
+
+pub fn[F : @visit.Folder] fold_pat_children(F, @syntax.Pattern) -> @syntax.Pattern
+
+pub fn[F : @visit.Folder] fold_type_children(F, @syntax.Type) -> @syntax.Type
+
+pub fn ident(StringView) -> @quote.Code raise @quote.Refused
+
+pub fn impl_header_with_bounds(@derive.DeriveInput, String, extra_bounds? : Array[String], method_name? : String) -> String
+
+pub fn int(Int32) -> @quote.Code
+
+pub fn int64(Int64) -> @quote.Code
+
+pub fn is_optional(StringView) -> Bool
+
+pub fn items(StringView) -> @quote.Template
+
+pub fn join(Array[@quote.Code]) -> @quote.Code raise @quote.Refused
+
+pub fn json_schema(StringView) -> String
+
+pub fn malformed(@list.List[@attribute.Attribute], StringView) -> Array[@attribute.Attribute]
+
+pub fn map_fields(ArrayView[@gen.Field], (@gen.Field, Int32) -> @quote.Code raise) -> Array[@quote.Code] raise
+
+pub fn match_variants(String, ArrayView[@gen.Case], (@gen.Case, Int32) -> @quote.Code raise, bind_prefix? : String) -> @quote.Code raise
+
+pub fn name_of(@attribute.Attribute) -> String?
+
+pub fn object_schema(Array[@gen.Param], String) -> String raise
+
+pub fn parse_aspects(@gen.Decl) -> Array[@gen.AroundSpec] raise
+
+pub fn pat(StringView) -> @quote.Template
+
+pub fn read(String, String) -> Array[@gen.Decl] raise @gen.Refused
+
+pub fn read_consts(ArrayView[@gen.Decl]) -> Array[@gen.ConstView]
+
+pub fn read_impls(ArrayView[@gen.Decl]) -> Array[@gen.ImplView]
+
+pub fn read_suberrors(ArrayView[@gen.Decl]) -> Array[@gen.SuberrorView]
+
+pub fn read_traits(ArrayView[@gen.Decl]) -> Array[@gen.TraitView]
+
+pub fn read_type_aliases(ArrayView[@gen.Decl]) -> Array[@gen.TypeAliasView]
+
+pub fn record_literal(String, Array[(String, @quote.Code)]) -> @quote.Code raise
+
+pub fn render(&@gen.Generator, Array[(String, String)]) -> String raise
+
+pub fn run_deriver(&@derive.Deriver, Array[@gen.Decl]) -> @quote.Code raise
+
+pub fn run_lints(ArrayView[&@gen.LintRule], ArrayView[@gen.Decl]) -> Array[@gen.LintFinding]
+
+pub fn string(StringView) -> @quote.Code
+
+pub fn tuple_binds(Int32, prefix? : String) -> Array[String]
+
+pub fn ty(StringView) -> @quote.Template
+
+pub fn type_args(StringView) -> (String, Array[String])?
+
+pub fn uint(UInt32) -> @quote.Code
+
+pub fn uint64(UInt64) -> @quote.Code
+
+pub fn under(@list.List[@attribute.Attribute], StringView) -> Array[@attribute.Attribute]
+
+pub fn variant_bindings(@gen.Case, bind_prefix? : String) -> Array[(String, String)]
+
+pub fn variant_pattern(@gen.Case, bind_prefix? : String) -> @quote.Code raise
+
+pub fn verify_generated_source(String, file? : String) -> Unit raise @gen.Refused
+
+pub fn verify_generated_syntax(@quote.Code) -> Unit raise @gen.Refused
+
+pub fn[V : @visit.Visitor] visit_all(V, @list.List[@syntax.Impl]) -> Unit
+
+pub fn[V : @visit.Visitor] walk_expr(V, @syntax.Expr) -> Unit
+
+pub fn[V : @visit.Visitor] walk_impl(V, @syntax.Impl) -> Unit
+
+pub fn[V : @visit.Visitor] walk_pat(V, @syntax.Pattern) -> Unit
+
+pub fn[V : @visit.Visitor] walk_type(V, @syntax.Type) -> Unit
+
+pub fn with_type_bounds(ArrayView[String], ArrayView[String]) -> String
+
+pub fn wrap_aspect(@gen.Decl, String, before? : @quote.Code, after? : @quote.Code) -> @quote.Code raise
+
+pub fn wrap_onion(@gen.Decl, ArrayView[@gen.AroundSpec], wrapper_name? : String) -> @quote.Code raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @attr {type Args}
+
+pub using @gen {type AroundSpec}
+
+pub using @gen {type AspectGenerator}
+
+pub using @derive {type AttrDeriveGenerator}
+
+pub using @gen {type Case}
+
+pub using @quote {type Code}
+
+pub using @gen {type CompositeGenerator}
+
+pub using @gen {type ConstView}
+
+pub using @gen {type Decl}
+
+pub using @gen {type DeclSpan}
+
+pub using @derive {type DeriveInput}
+
+pub using @gen {type Field}
+
+pub using @gen {type ImplView}
+
+pub using @attr {type Kind}
+
+pub using @derive {type KnobDeriveGenerator}
+
+pub using @gen {type LintFinding}
+
+pub using @gen {type OriginEntry}
+
+pub using @gen {type OriginMap}
+
+pub using @gen {type Param}
+
+pub using @gen {type Pass}
+
+pub using @gen {type Shape}
+
+pub using @attr {type Spec}
+
+pub using @gen {type SuberrorView}
+
+pub using @quote {type Template}
+
+pub using @gen {type TraitMethod}
+
+pub using @gen {type TraitView}
+
+pub using @gen {type TypeAliasView}
+
+pub using @gen {type TypeParam}
+
+pub using @attr {type Value}
+
+pub using @derive {trait Deriver}
+
+pub using @visit {trait Folder}
+
+pub using @attr {trait FromAttr}
+
+pub using @gen {trait Generator}
+
+pub using @gen {trait LintRule}
+
+pub using @visit {trait Visitor}
+
+// Traits

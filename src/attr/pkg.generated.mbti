@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/parser/attribute",
+  "moonbitlang/parser/syntax",
 }
 
 // Values
@@ -46,10 +47,15 @@ pub struct Args {
   // private fields
 }
 pub fn Args::bool(Self, StringView) -> Bool?
+pub fn Args::double(Self, StringView) -> Double? raise Refused
 pub fn Args::get(Self, StringView) -> Array[Value]
 pub fn Args::has(Self, StringView) -> Bool
+pub fn Args::int(Self, StringView) -> Int32? raise Refused
+pub fn Args::int64(Self, StringView) -> Int64? raise Refused
+pub fn Args::list(Self, StringView) -> Array[String]? raise Refused
 pub fn Args::str(Self, StringView) -> String?
 pub fn Args::strs(Self, StringView) -> Array[String]
+pub fn Args::type_expr(Self, StringView) -> @syntax.Type? raise Refused
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Kind {

@@ -43,15 +43,20 @@
 <a class="sub" href="#quote.byte_array">byte_array</a>
 <a class="sub" href="#quote.bytes">bytes</a>
 <a class="sub" href="#quote.cases">cases</a>
+<a class="sub" href="#quote.char">char</a>
+<a class="sub" href="#quote.double">double</a>
 <a class="sub" href="#quote.expr">expr</a>
 <a class="sub" href="#quote.fields">fields</a>
 <a class="sub" href="#quote.ident">ident</a>
 <a class="sub" href="#quote.int">int</a>
+<a class="sub" href="#quote.int64">int64</a>
 <a class="sub" href="#quote.items">items</a>
 <a class="sub" href="#quote.join">join</a>
 <a class="sub" href="#quote.pat">pat</a>
 <a class="sub" href="#quote.string">string</a>
 <a class="sub" href="#quote.ty">ty</a>
+<a class="sub" href="#quote.uint">uint</a>
+<a class="sub" href="#quote.uint64">uint64</a>
 <a class="sub" href="#quote.Code">Code</a>
 <a class="sub" href="#quote.Template">Template</a>
 <a class="sub" href="#quote.Refused">Refused</a>
@@ -59,7 +64,9 @@
 <div class="group"><h4>attr</h4>
 <a class="pkg-link" href="#pkg-attr">Plate II</a>
 <a class="sub" href="#attr.all">all</a>
+<a class="sub" href="#attr.bind_attr">bind_attr</a>
 <a class="sub" href="#attr.find">find</a>
+<a class="sub" href="#attr.find_attr">find_attr</a>
 <a class="sub" href="#attr.malformed">malformed</a>
 <a class="sub" href="#attr.name_of">name_of</a>
 <a class="sub" href="#attr.under">under</a>
@@ -72,34 +79,101 @@
 </div>
 <div class="group"><h4>gen</h4>
 <a class="pkg-link" href="#pkg-gen">Plate III</a>
+<a class="sub" href="#gen.diff_stale">diff_stale</a>
 <a class="sub" href="#gen.is_optional">is_optional</a>
 <a class="sub" href="#gen.json_schema">json_schema</a>
 <a class="sub" href="#gen.object_schema">object_schema</a>
+<a class="sub" href="#gen.parse_aspects">parse_aspects</a>
 <a class="sub" href="#gen.read">read</a>
+<a class="sub" href="#gen.read_consts">read_consts</a>
 <a class="sub" href="#gen.read_impls">read_impls</a>
+<a class="sub" href="#gen.read_suberrors">read_suberrors</a>
 <a class="sub" href="#gen.read_traits">read_traits</a>
+<a class="sub" href="#gen.read_type_aliases">read_type_aliases</a>
 <a class="sub" href="#gen.render">render</a>
 <a class="sub" href="#gen.run_lints">run_lints</a>
 <a class="sub" href="#gen.type_args">type_args</a>
+<a class="sub" href="#gen.verify_generated_source">verify_generated_source</a>
+<a class="sub" href="#gen.verify_generated_syntax">verify_generated_syntax</a>
 <a class="sub" href="#gen.wrap_aspect">wrap_aspect</a>
+<a class="sub" href="#gen.wrap_onion">wrap_onion</a>
+<a class="sub" href="#gen.AroundSpec">AroundSpec</a>
+<a class="sub" href="#gen.AspectGenerator">AspectGenerator</a>
 <a class="sub" href="#gen.Case">Case</a>
+<a class="sub" href="#gen.CompositeGenerator">CompositeGenerator</a>
+<a class="sub" href="#gen.ConstView">ConstView</a>
 <a class="sub" href="#gen.Decl">Decl</a>
+<a class="sub" href="#gen.DeclSpan">DeclSpan</a>
 <a class="sub" href="#gen.Field">Field</a>
 <a class="sub" href="#gen.ImplView">ImplView</a>
 <a class="sub" href="#gen.LintFinding">LintFinding</a>
+<a class="sub" href="#gen.OriginEntry">OriginEntry</a>
+<a class="sub" href="#gen.OriginMap">OriginMap</a>
 <a class="sub" href="#gen.Param">Param</a>
 <a class="sub" href="#gen.Pass">Pass</a>
 <a class="sub" href="#gen.Shape">Shape</a>
+<a class="sub" href="#gen.SuberrorView">SuberrorView</a>
 <a class="sub" href="#gen.TraitMethod">TraitMethod</a>
 <a class="sub" href="#gen.TraitView">TraitView</a>
+<a class="sub" href="#gen.TypeAliasView">TypeAliasView</a>
+<a class="sub" href="#gen.TypeParam">TypeParam</a>
 <a class="sub" href="#gen.Generator">Generator</a>
 <a class="sub" href="#gen.LintRule">LintRule</a>
 <a class="sub" href="#gen.Refused">Refused</a>
 </div>
 <div class="group"><h4>cli</h4>
 <a class="pkg-link" href="#pkg-cli">Plate IV</a>
+<a class="sub" href="#cli.content_digest">content_digest</a>
+<a class="sub" href="#cli.gen_config">gen_config</a>
+<a class="sub" href="#cli.inputs_digest">inputs_digest</a>
+<a class="sub" href="#cli.normalize_lf">normalize_lf</a>
+<a class="sub" href="#cli.resolve_config">resolve_config</a>
 <a class="sub" href="#cli.run">run</a>
+<a class="sub" href="#cli.run_with">run_with</a>
+<a class="sub" href="#cli.DigestCache">DigestCache</a>
+<a class="sub" href="#cli.GenConfig">GenConfig</a>
 <a class="sub" href="#cli.Refused">Refused</a>
+</div>
+<div class="group"><h4>visit</h4>
+<a class="pkg-link" href="#pkg-visit">Plate V</a>
+<a class="sub" href="#visit.fold_all">fold_all</a>
+<a class="sub" href="#visit.fold_expr_children">fold_expr_children</a>
+<a class="sub" href="#visit.fold_impl_children">fold_impl_children</a>
+<a class="sub" href="#visit.fold_pat_children">fold_pat_children</a>
+<a class="sub" href="#visit.fold_type_children">fold_type_children</a>
+<a class="sub" href="#visit.visit_all">visit_all</a>
+<a class="sub" href="#visit.walk_expr">walk_expr</a>
+<a class="sub" href="#visit.walk_impl">walk_impl</a>
+<a class="sub" href="#visit.walk_pat">walk_pat</a>
+<a class="sub" href="#visit.walk_type">walk_type</a>
+<a class="sub" href="#visit.Folder">Folder</a>
+<a class="sub" href="#visit.Visitor">Visitor</a>
+</div>
+<div class="group"><h4>derive</h4>
+<a class="pkg-link" href="#pkg-derive">Plate VI</a>
+<a class="sub" href="#derive.fold_fields">fold_fields</a>
+<a class="sub" href="#derive.impl_header_with_bounds">impl_header_with_bounds</a>
+<a class="sub" href="#derive.map_fields">map_fields</a>
+<a class="sub" href="#derive.match_variants">match_variants</a>
+<a class="sub" href="#derive.record_literal">record_literal</a>
+<a class="sub" href="#derive.run_deriver">run_deriver</a>
+<a class="sub" href="#derive.tuple_binds">tuple_binds</a>
+<a class="sub" href="#derive.variant_bindings">variant_bindings</a>
+<a class="sub" href="#derive.variant_pattern">variant_pattern</a>
+<a class="sub" href="#derive.with_type_bounds">with_type_bounds</a>
+<a class="sub" href="#derive.AttrDeriveGenerator">AttrDeriveGenerator</a>
+<a class="sub" href="#derive.DeriveInput">DeriveInput</a>
+<a class="sub" href="#derive.KnobDeriveGenerator">KnobDeriveGenerator</a>
+<a class="sub" href="#derive.Deriver">Deriver</a>
+</div>
+<div class="group"><h4>laws</h4>
+<a class="pkg-link" href="#pkg-laws">Plate VII</a>
+<a class="sub" href="#laws.law_attr_key_partition">law_attr_key_partition</a>
+<a class="sub" href="#laws.law_crlf_norm_idempotent">law_crlf_norm_idempotent</a>
+<a class="sub" href="#laws.law_digest_cache_hit">law_digest_cache_hit</a>
+<a class="sub" href="#laws.law_span_merge_contains">law_span_merge_contains</a>
+<a class="sub" href="#laws.law_span_merge_idempotent">law_span_merge_idempotent</a>
+<a class="sub" href="#laws.law_variadic_splice_len">law_variadic_splice_len</a>
 </div>
     </aside>
 
@@ -110,7 +184,8 @@
         <p>Every public type, function, method, trait and error, one plate per package and
           alphabetical within each group. Import one package at a time:
           <code>moonbitstack/moonast/quote</code>, <code>/attr</code>, <code>/gen</code>,
-          <code>/cli</code>.</p>
+          <code>/cli</code>, <code>/visit</code>, <code>/derive</code>, <code>/laws</code> — or
+          use the zero-I/O root facade <code>moonbitstack/moonast</code>.</p>
       </section>
 <section class="pkg" id="pkg-quote">
 <span class="num-index">PLATE I</span>
@@ -149,6 +224,16 @@ content=&quot;b\&quot;\\xe5\\x9d\\x90\\xe6\\xa0\\x87\&quot;&quot;,
 .render()
 inspect(cases.to_string(), content=&quot;Empty =&gt; 0&quot;)</code></pre></div>
 </div>
+<div class="entry kind-value" id="quote.char">
+<div class="sig">pub fn char(Char) -&gt; Code <a class="anchor" href="#quote.char" aria-label="Link to char">#</a></div>
+<div class="desc"><p>A character literal with proper MoonBit escaping, e.g. <code>&#x27;a&#x27;</code> or <code>&#x27;\n&#x27;</code>.</p>
+<pre data-lang="moonbit"><code>inspect(@quote.char(&#x27;a&#x27;).to_string(), content=&quot;&#x27;a&#x27;&quot;)</code></pre></div>
+</div>
+<div class="entry kind-value" id="quote.double">
+<div class="sig">pub fn double(Double) -&gt; Code <a class="anchor" href="#quote.double" aria-label="Link to double">#</a></div>
+<div class="desc"><p>A 64-bit floating-point literal, e.g. <code>3.14</code> or <code>1.0</code>.</p>
+<pre data-lang="moonbit"><code>inspect(@quote.double(3.5).to_string(), content=&quot;3.5&quot;)</code></pre></div>
+</div>
 <div class="entry kind-value" id="quote.expr">
 <div class="sig">pub fn expr(StringView) -&gt; Template <a class="anchor" href="#quote.expr" aria-label="Link to expr">#</a></div>
 <div class="desc"><p>A template of one expression.</p>
@@ -177,6 +262,11 @@ inspect(@quote.ident(&quot;@web.App&quot;).to_string(), content=&quot;@web.App&q
 <div class="sig">pub fn int(Int32) -&gt; Code <a class="anchor" href="#quote.int" aria-label="Link to int">#</a></div>
 <div class="desc"><p>An integer literal.</p>
 <pre data-lang="moonbit"><code>inspect(@quote.int(42).to_string(), content=&quot;42&quot;)</code></pre></div>
+</div>
+<div class="entry kind-value" id="quote.int64">
+<div class="sig">pub fn int64(Int64) -&gt; Code <a class="anchor" href="#quote.int64" aria-label="Link to int64">#</a></div>
+<div class="desc"><p>A 64-bit signed integer literal, e.g. <code>42L</code>.</p>
+<pre data-lang="moonbit"><code>inspect(@quote.int64(42L).to_string(), content=&quot;42L&quot;)</code></pre></div>
 </div>
 <div class="entry kind-value" id="quote.items">
 <div class="sig">pub fn items(StringView) -&gt; Template <a class="anchor" href="#quote.items" aria-label="Link to items">#</a></div>
@@ -217,6 +307,16 @@ inspect(p.to_string(), content=&quot;Some((x, y))&quot;)</code></pre></div>
 <div class="desc"><p>A template of one type.</p>
 <pre data-lang="moonbit"><code>let code = @quote.ty(&quot;Array[$T]&quot;).set(&quot;T&quot;, @quote.ident(&quot;User&quot;)).render()
 inspect(code.to_string(), content=&quot;Array[User]&quot;)</code></pre></div>
+</div>
+<div class="entry kind-value" id="quote.uint">
+<div class="sig">pub fn uint(UInt32) -&gt; Code <a class="anchor" href="#quote.uint" aria-label="Link to uint">#</a></div>
+<div class="desc"><p>A 32-bit unsigned integer literal, e.g. <code>42U</code>.</p>
+<pre data-lang="moonbit"><code>inspect(@quote.uint(42U).to_string(), content=&quot;42U&quot;)</code></pre></div>
+</div>
+<div class="entry kind-value" id="quote.uint64">
+<div class="sig">pub fn uint64(UInt64) -&gt; Code <a class="anchor" href="#quote.uint64" aria-label="Link to uint64">#</a></div>
+<div class="desc"><p>A 64-bit unsigned integer literal, e.g. <code>42UL</code>.</p>
+<pre data-lang="moonbit"><code>inspect(@quote.uint64(42UL).to_string(), content=&quot;42UL&quot;)</code></pre></div>
 </div>
 <h3 class="group-head" id="quote-types">Types</h3>
 <div class="entry kind-type" id="quote.Code">
@@ -316,6 +416,10 @@ abort(&quot;a function&quot;)
 }
 inspect(@attr.all(attrs, &quot;app.get&quot;).length(), content=&quot;1&quot;)</code></pre></div>
 </div>
+<div class="entry kind-value" id="attr.bind_attr">
+<div class="sig">pub fn[T : FromAttr] bind_attr(@attribute.Attribute, file? : String) -&gt; T raise Refused <a class="anchor" href="#attr.bind_attr" aria-label="Link to bind_attr">#</a></div>
+<div class="desc"><p>Bind one attribute into a strongly typed value <code>T</code> via <code>FromAttr</code>.</p></div>
+</div>
 <div class="entry kind-value" id="attr.find">
 <div class="sig">pub fn find(@list.List[@attribute.Attribute], StringView) -&gt; @attribute.Attribute? <a class="anchor" href="#attr.find" aria-label="Link to find">#</a></div>
 <div class="desc"><p>The first annotation called <code>name</code>.</p>
@@ -328,6 +432,10 @@ guard impl_ is @syntax.TopFuncDef(fun_decl={ attrs, .. }, ..) else {
 abort(&quot;a function&quot;)
 }
 inspect(@attr.find(attrs, &quot;app.get&quot;) is Some(_), content=&quot;true&quot;)</code></pre></div>
+</div>
+<div class="entry kind-value" id="attr.find_attr">
+<div class="sig">pub fn[T : FromAttr] find_attr(@list.List[@attribute.Attribute], StringView, file? : String) -&gt; T? raise Refused <a class="anchor" href="#attr.find_attr" aria-label="Link to find_attr">#</a></div>
+<div class="desc"><p>Find the first annotation called <code>name</code> and bind it into <code>T</code> via <code>FromAttr</code>. Returns <code>None</code> when no annotation with <code>name</code> is present; propagates any binding refusal with <code>file</code> and source position.</p></div>
 </div>
 <div class="entry kind-value" id="attr.malformed">
 <div class="sig">pub fn malformed(@list.List[@attribute.Attribute], StringView) -&gt; Array[@attribute.Attribute] <a class="anchor" href="#attr.malformed" aria-label="Link to malformed">#</a></div>
@@ -384,6 +492,10 @@ inspect(@attr.under(attrs, &quot;app&quot;).length(), content=&quot;1&quot;)</co
 <div class="sig">pub fn Args::bool(Self, StringView) -&gt; Bool? <a class="anchor" href="#attr.Args.bool" aria-label="Link to Args::bool">#</a></div>
 <div class="desc"><p>The boolean given for <code>key</code>.</p></div>
 </div>
+<div class="entry kind-value nested" id="attr.Args.double">
+<div class="sig">pub fn Args::double(Self, StringView) -&gt; Double? raise Refused <a class="anchor" href="#attr.Args.double" aria-label="Link to Args::double">#</a></div>
+<div class="desc"><p>Parse a string argument as a 64-bit IEEE floating-point number, supporting optional sign, decimal fraction, exponent and <code>_</code> separators. Reports exact offending character column on invalid syntax.</p></div>
+</div>
 <div class="entry kind-value nested" id="attr.Args.get">
 <div class="sig">pub fn Args::get(Self, StringView) -&gt; Array[Value] <a class="anchor" href="#attr.Args.get" aria-label="Link to Args::get">#</a></div>
 <div class="desc"><p>The values given for <code>key</code>, in order; empty when it was not given.</p></div>
@@ -406,6 +518,18 @@ let args = @attr.Spec::new(&quot;app.get&quot;)
 .bind(a)
 inspect(args.has(&quot;tag&quot;), content=&quot;true&quot;)
 inspect(args.has(&quot;page&quot;), content=&quot;false&quot;)</code></pre></div>
+</div>
+<div class="entry kind-value nested" id="attr.Args.int">
+<div class="sig">pub fn Args::int(Self, StringView) -&gt; Int32? raise Refused <a class="anchor" href="#attr.Args.int" aria-label="Link to Args::int">#</a></div>
+<div class="desc"><p>Parse a string argument as a signed 32-bit integer, supporting decimal, negative numbers, <code>0x</code> hexadecimal, <code>0b</code> binary, <code>0o</code> octal and <code>_</code> digit separators. On malformed input, raises <code>Refused::Mistyped</code> with the exact column offset pointing at the offending character.</p></div>
+</div>
+<div class="entry kind-value nested" id="attr.Args.int64">
+<div class="sig">pub fn Args::int64(Self, StringView) -&gt; Int64? raise Refused <a class="anchor" href="#attr.Args.int64" aria-label="Link to Args::int64">#</a></div>
+<div class="desc"><p>Parse a string argument as a signed 64-bit integer, supporting decimal, negative numbers, <code>0x</code> hexadecimal, <code>0b</code> binary, <code>0o</code> octal and <code>_</code> digit separators. On malformed input, raises <code>Refused::Mistyped</code> with the exact column offset pointing at the offending character.</p></div>
+</div>
+<div class="entry kind-value nested" id="attr.Args.list">
+<div class="sig">pub fn Args::list(Self, StringView) -&gt; Array[String]? raise Refused <a class="anchor" href="#attr.Args.list" aria-label="Link to Args::list">#</a></div>
+<div class="desc"><p>Parse an argument as a list of trimmed items. When multiple values were bound via <code>Spec::many</code>, returns them directly; when a single string was bound, splits comma-separated elements (optionally enclosed in <code>[...]</code>) while respecting nested brackets and parentheses. Reports exact column offsets on unmatched delimiters or empty entries.</p></div>
 </div>
 <div class="entry kind-value nested" id="attr.Args.str">
 <div class="sig">pub fn Args::str(Self, StringView) -&gt; String? <a class="anchor" href="#attr.Args.str" aria-label="Link to Args::str">#</a></div>
@@ -442,6 +566,10 @@ let args = @attr.Spec::new(&quot;app.get&quot;)
 .many(&quot;tag&quot;, Str)
 .bind(a)
 inspect(args.strs(&quot;tag&quot;).join(&quot;, &quot;), content=&quot;users&quot;)</code></pre></div>
+</div>
+<div class="entry kind-value nested" id="attr.Args.type_expr">
+<div class="sig">pub fn Args::type_expr(Self, StringView) -&gt; @syntax.Type? raise Refused <a class="anchor" href="#attr.Args.type_expr" aria-label="Link to Args::type_expr">#</a></div>
+<div class="desc"><p>Parse a string argument into an official <code>@syntax.Type</code> AST node via <code>moonbitlang/parser</code>, reporting any syntax error at the exact column offset inside the attribute string literal.</p></div>
 </div>
 </div>
 <div class="entry kind-type" id="attr.Kind">
@@ -533,6 +661,7 @@ inspect(refused, content=&quot;1:1: path takes a string\n1:1: there is no extra&
 </div>
 <div class="entry kind-value nested" id="attr.Spec.new">
 <div class="sig">pub fn Spec::new(StringView) -&gt; Self <a class="anchor" href="#attr.Spec.new" aria-label="Link to Spec::new">#</a></div>
+<div class="desc"><p>Start a new parameter spec for the annotation called <code>name</code>.</p></div>
 </div>
 <div class="entry kind-value nested" id="attr.Spec.optional">
 <div class="sig">pub fn Spec::optional(Self, String, Kind) -&gt; Self <a class="anchor" href="#attr.Spec.optional" aria-label="Link to Spec::optional">#</a></div>
@@ -575,6 +704,7 @@ inspect(refused, content=&quot;1:1: path takes a string\n1:1: there is no extra&
 <div class="desc"><p>Declarative typed binding from a raw <code>#lib.name(...)</code> attribute to a domain configuration value, following the Rust <code>darling</code> / <code>zyn</code> pattern.</p></div>
 <div class="entry kind-value nested" id="attr.FromAttr.from_attr">
 <div class="sig">fn from_attr(@attribute.Attribute, String) -&gt; Self raise Refused <a class="anchor" href="#attr.FromAttr.from_attr" aria-label="Link to FromAttr::from_attr">#</a></div>
+<div class="desc"><p>Decode one raw <code>@attribute.Attribute</code> read from <code>file</code> into <code>Self</code>.</p></div>
 </div>
 </div>
 <h3 class="group-head" id="attr-errors">Errors</h3>
@@ -608,6 +738,10 @@ inspect(refused, content=&quot;1:1: path takes a string\n1:1: there is no extra&
 <h2>gen<span class="path">moonbitstack/moonast/gen</span></h2>
 <p class="about">Declarations read from source into plain views, the <code>Generator</code> trait, and <code>render</code>, which gives the file a generator writes. No file access here.</p>
 <h3 class="group-head" id="gen-values">Values</h3>
+<div class="entry kind-value" id="gen.diff_stale">
+<div class="sig">pub fn diff_stale(String, String, output? : String) -&gt; String <a class="anchor" href="#gen.diff_stale" aria-label="Link to diff_stale">#</a></div>
+<div class="desc"><p>Build a human-readable line diff summary between <code>actual</code> (on disk) and <code>expected</code> (freshly rendered) for <code>--check</code> diagnostics. Returns <code>&quot;&quot;</code> when both texts match after CRLF-to-LF normalization.</p></div>
+</div>
 <div class="entry kind-value" id="gen.is_optional">
 <div class="sig">pub fn is_optional(StringView) -&gt; Bool <a class="anchor" href="#gen.is_optional" aria-label="Link to is_optional">#</a></div>
 <div class="desc"><p>Whether a value of type <code>ty</code> may be absent: <code>T?</code> or <code>Option[T]</code>.</p></div>
@@ -620,6 +754,10 @@ inspect(refused, content=&quot;1:1: path takes a string\n1:1: there is no extra&
 <div class="sig">pub fn object_schema(Array[Param], String) -&gt; String raise <a class="anchor" href="#gen.object_schema" aria-label="Link to object_schema">#</a></div>
 <div class="desc"><p>The JSON Schema of the object a call of a function with <code>params</code> takes, as a MoonBit expression of type <code>Json</code>: each parameter a property typed by <code>json_schema</code>, the ones <code>Param::required</code> names listed as required. Every parameter needs a name and a type; a parameter without one fails, naming <code>where_</code>.</p></div>
 </div>
+<div class="entry kind-value" id="gen.parse_aspects">
+<div class="sig">pub fn parse_aspects(Decl) -&gt; Array[AroundSpec] raise <a class="anchor" href="#gen.parse_aspects" aria-label="Link to parse_aspects">#</a></div>
+<div class="desc"><p>Parse all <code>#aspect.wrap(...)</code> annotations on <code>decl</code>, validate each against the attribute schema and return them stably sorted outermost-first by <code>order</code>.</p></div>
+</div>
 <div class="entry kind-value" id="gen.read">
 <div class="sig">pub fn read(String, String) -&gt; Array[Decl] raise Refused <a class="anchor" href="#gen.read" aria-label="Link to read">#</a></div>
 <div class="desc"><p>The declarations of one file, in source order. Refused when the file is not MoonBit, with the first problem&#x27;s position.</p>
@@ -630,13 +768,25 @@ abort(&quot;a struct&quot;)
 inspect(name, content=&quot;Point&quot;)
 inspect(fields.map(f =&gt; f.name).join(&quot;, &quot;), content=&quot;x, y&quot;)</code></pre></div>
 </div>
+<div class="entry kind-value" id="gen.read_consts">
+<div class="sig">pub fn read_consts(ArrayView[Decl]) -&gt; Array[ConstView] <a class="anchor" href="#gen.read_consts" aria-label="Link to read_consts">#</a></div>
+<div class="desc"><p>Extract every <code>ConstView</code> from <code>decls</code>, in source order.</p></div>
+</div>
 <div class="entry kind-value" id="gen.read_impls">
 <div class="sig">pub fn read_impls(ArrayView[Decl]) -&gt; Array[ImplView] <a class="anchor" href="#gen.read_impls" aria-label="Link to read_impls">#</a></div>
 <div class="desc"><p>Extract every <code>ImplView</code> from <code>decls</code>, in source order.</p></div>
 </div>
+<div class="entry kind-value" id="gen.read_suberrors">
+<div class="sig">pub fn read_suberrors(ArrayView[Decl]) -&gt; Array[SuberrorView] <a class="anchor" href="#gen.read_suberrors" aria-label="Link to read_suberrors">#</a></div>
+<div class="desc"><p>Extract every <code>SuberrorView</code> from <code>decls</code>, in source order.</p></div>
+</div>
 <div class="entry kind-value" id="gen.read_traits">
 <div class="sig">pub fn read_traits(ArrayView[Decl]) -&gt; Array[TraitView] <a class="anchor" href="#gen.read_traits" aria-label="Link to read_traits">#</a></div>
 <div class="desc"><p>Extract every <code>TraitView</code> from <code>decls</code>, in source order.</p></div>
+</div>
+<div class="entry kind-value" id="gen.read_type_aliases">
+<div class="sig">pub fn read_type_aliases(ArrayView[Decl]) -&gt; Array[TypeAliasView] <a class="anchor" href="#gen.read_type_aliases" aria-label="Link to read_type_aliases">#</a></div>
+<div class="desc"><p>Extract every <code>TypeAliasView</code> from <code>decls</code>, in source order.</p></div>
 </div>
 <div class="entry kind-value" id="gen.render">
 <div class="sig">pub fn render(&amp;Generator, Array[(String, String)]) -&gt; String raise <a class="anchor" href="#gen.render" aria-label="Link to render">#</a></div>
@@ -650,11 +800,55 @@ inspect(fields.map(f =&gt; f.name).join(&quot;, &quot;), content=&quot;x, y&quot
 <div class="sig">pub fn type_args(StringView) -&gt; (String, Array[String])? <a class="anchor" href="#gen.type_args" aria-label="Link to type_args">#</a></div>
 <div class="desc"><p><code>Name[A, B]</code> as its name and its arguments; a comma inside nested brackets stays with its argument. <code>None</code> for a type without arguments.</p></div>
 </div>
+<div class="entry kind-value" id="gen.verify_generated_source">
+<div class="sig">pub fn verify_generated_source(String, file? : String) -&gt; Unit raise Refused <a class="anchor" href="#gen.verify_generated_source" aria-label="Link to verify_generated_source">#</a></div>
+<div class="desc"><p>Pre-write syntax verification for generated source text: parses <code>source</code> through <code>moonbitlang/parser</code> and raises <code>Refused::Syntax</code> on the first malformed construct before anything is written to disk.</p></div>
+</div>
+<div class="entry kind-value" id="gen.verify_generated_syntax">
+<div class="sig">pub fn verify_generated_syntax(@quote.Code) -&gt; Unit raise Refused <a class="anchor" href="#gen.verify_generated_syntax" aria-label="Link to verify_generated_syntax">#</a></div>
+<div class="desc"><p>Pre-write syntax verification for a rendered <code>@quote.Code</code>: prints the code and verifies it parses cleanly as top-level MoonBit declarations via <code>moonbitlang/parser</code>, catching generator bugs before disk write.</p></div>
+</div>
 <div class="entry kind-value" id="gen.wrap_aspect">
 <div class="sig">pub fn wrap_aspect(Decl, String, before? : @quote.Code, after? : @quote.Code) -&gt; @quote.Code raise <a class="anchor" href="#gen.wrap_aspect" aria-label="Link to wrap_aspect">#</a></div>
 <div class="desc"><p>Generate a compile-time aspect wrapper function (<code>#aspect.wrap</code>) around a <code>Decl::Func</code>, invoking optional <code>before</code> and <code>after</code> hook statements while preserving parameter passing, <code>async</code>, visibility, return type and <code>raise</code>.</p></div>
 </div>
+<div class="entry kind-value" id="gen.wrap_onion">
+<div class="sig">pub fn wrap_onion(Decl, ArrayView[AroundSpec], wrapper_name? : String) -&gt; @quote.Code raise <a class="anchor" href="#gen.wrap_onion" aria-label="Link to wrap_onion">#</a></div>
+<div class="desc"><p>Emit a zero-closure-allocation static Kleisli onion wrapper around a <code>Decl::Func</code> for stacked <code>specs</code> (sorted ascending by <code>order</code>, outermost first). Supports sync, <code>async</code>, and raising/polymorphic-error functions.</p></div>
+</div>
 <h3 class="group-head" id="gen-types">Types</h3>
+<div class="entry kind-type" id="gen.AroundSpec">
+<div class="sig">pub(all) struct AroundSpec { <a class="anchor" href="#gen.AroundSpec" aria-label="Link to AroundSpec">#</a></div>
+<div class="desc"><p>One <code>#aspect.wrap(around=&quot;...&quot;, order=&quot;...&quot;)</code> layer attached to a function declaration. Smaller <code>order</code> wraps on the outside (enters first and exits last), forming a deterministic zero-closure Kleisli onion chain.</p></div>
+<ul class="params">
+<li><span class="pname">around</span> : String</li>
+<li><span class="pname">order</span> : Int32</li>
+<li><span class="pname">name</span> : String?</li>
+</ul>
+<div class="entry kind-value nested" id="gen.AroundSpec.equal">
+<div class="sig">pub fn AroundSpec::equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.AroundSpec.equal" aria-label="Link to AroundSpec::equal">#</a></div>
+<div class="desc"><p>Whether two values are equal, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.AroundSpec.not_equal">
+<div class="sig">pub fn AroundSpec::not_equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.AroundSpec.not_equal" aria-label="Link to AroundSpec::not_equal">#</a></div>
+<div class="desc"><p>Whether two values differ, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.AroundSpec.to_repr">
+<div class="sig">pub fn AroundSpec::to_repr(Self) -&gt; @debug.Repr <a class="anchor" href="#gen.AroundSpec.to_repr" aria-label="Link to AroundSpec::to_repr">#</a></div>
+<div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="gen.AspectGenerator">
+<div class="sig">pub struct AspectGenerator { <a class="anchor" href="#gen.AspectGenerator" aria-label="Link to AspectGenerator">#</a></div>
+<div class="desc"><p>Built-in <code>Generator</code> for <code>#aspect.wrap(around=&quot;...&quot;, order=&quot;...&quot;)</code> that emits deterministic zero-closure static onion wrappers for every annotated function in the input files.</p></div>
+<ul class="params">
+<li><span class="pname">prefix</span> : String</li>
+</ul>
+<div class="entry kind-value nested" id="gen.AspectGenerator.new">
+<div class="sig">pub fn AspectGenerator::new(prefix? : String) -&gt; Self <a class="anchor" href="#gen.AspectGenerator.new" aria-label="Link to AspectGenerator::new">#</a></div>
+<div class="desc"><p>Create an <code>AspectGenerator</code> using <code>prefix</code> (default <code>&quot;wrapped_&quot;</code>) for generated wrapper function names unless overridden via <code>name=&quot;...&quot;</code>.</p></div>
+</div>
+</div>
 <div class="entry kind-type" id="gen.Case">
 <div class="sig">pub(all) struct Case { <a class="anchor" href="#gen.Case" aria-label="Link to Case">#</a></div>
 <div class="desc"><p>One variant of an enum, and the annotations written on it. Its <code>payload</code> is <code>Empty</code>, <code>Tuple</code> or <code>Record</code>; an enum inside an enum&#x27;s variant would be a different type altogether, so <code>Cases</code> never appears here.</p></div>
@@ -668,6 +862,28 @@ inspect(fields.map(f =&gt; f.name).join(&quot;, &quot;), content=&quot;x, y&quot
 <div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
 </div>
 </div>
+<div class="entry kind-type" id="gen.CompositeGenerator">
+<div class="sig">type CompositeGenerator <a class="anchor" href="#gen.CompositeGenerator" aria-label="Link to CompositeGenerator">#</a></div>
+<div class="desc"><p>Composes multiple independent <code>Generator</code> values into a single pass over the parsed declarations, concatenating their emitted declarations in order.</p></div>
+<div class="entry kind-value nested" id="gen.CompositeGenerator.new">
+<div class="sig">pub fn CompositeGenerator::new(String, Array[&amp;Generator]) -&gt; Self <a class="anchor" href="#gen.CompositeGenerator.new" aria-label="Link to CompositeGenerator::new">#</a></div>
+<div class="desc"><p>Create a <code>CompositeGenerator</code> with header <code>name</code> running <code>generators</code> in order.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="gen.ConstView">
+<div class="sig">pub(all) struct ConstView { <a class="anchor" href="#gen.ConstView" aria-label="Link to ConstView">#</a></div>
+<div class="desc"><p>First-class structured reflection view of a top-level <code>const</code> or <code>let</code> binding declaration read off <code>Decl::Other</code>.</p></div>
+<ul class="params">
+<li><span class="pname">name</span> : String</li>
+<li><span class="pname">ty</span> : String?</li>
+<li><span class="pname">is_constant</span> : Bool</li>
+<li><span class="pname">public</span> : Bool</li>
+<li><span class="pname">doc</span> : String</li>
+<li><span class="pname">span</span> : DeclSpan</li>
+<li><span class="pname">attrs</span> : @list.List[@attribute.Attribute]</li>
+<li><span class="pname">file</span> : String</li>
+</ul>
+</div>
 <div class="entry kind-type" id="gen.Decl">
 <div class="sig">pub(all) enum Decl { <a class="anchor" href="#gen.Decl" aria-label="Link to Decl">#</a></div>
 <div class="desc"><p>A top-level declaration as a generator usually needs it. Types are kept as their source text, which is what a generator splices into new code; <code>raw</code> is the official syntax tree for anything the view leaves out.</p></div>
@@ -677,13 +893,25 @@ inspect(fields.map(f =&gt; f.name).join(&quot;, &quot;), content=&quot;x, y&quot
 <li><span class="pname">Func(owner~ : String?, name~ : String, params~ : Array[Param], returns~ : String?, is_async~ : Bool, attrs~ : @list.List[@attribute.Attribute], public~ : Bool, file~ : String, raw~ : @syntax.Impl)</span></li>
 <li><span class="pname">Other(file~ : String, attrs~ : @list.List[@attribute.Attribute], raw~ : @syntax.Impl)</span> — Anything else, with the annotations on it: a tuple struct is here, since <code>Struct</code> covers the record case only, and so is an <code>impl</code> or a <code>trait</code>.</li>
 </ul>
+<div class="entry kind-value nested" id="gen.Decl.as_const">
+<div class="sig">pub fn Decl::as_const(Self) -&gt; ConstView? <a class="anchor" href="#gen.Decl.as_const" aria-label="Link to Decl::as_const">#</a></div>
+<div class="desc"><p>Project a <code>Decl</code> into a <code>ConstView</code> when its underlying AST is a top-level <code>const</code> or <code>let</code> binding.</p></div>
+</div>
 <div class="entry kind-value nested" id="gen.Decl.as_impl">
 <div class="sig">pub fn Decl::as_impl(Self) -&gt; ImplView? <a class="anchor" href="#gen.Decl.as_impl" aria-label="Link to Decl::as_impl">#</a></div>
 <div class="desc"><p>Project a <code>Decl</code> into an <code>ImplView</code> when its underlying AST is a <code>TopImpl</code> or <code>TopImplRelation</code>.</p></div>
 </div>
+<div class="entry kind-value nested" id="gen.Decl.as_suberror">
+<div class="sig">pub fn Decl::as_suberror(Self) -&gt; SuberrorView? <a class="anchor" href="#gen.Decl.as_suberror" aria-label="Link to Decl::as_suberror">#</a></div>
+<div class="desc"><p>Project a <code>Decl</code> into a <code>SuberrorView</code> when its underlying AST is a <code>suberror</code> type definition.</p></div>
+</div>
 <div class="entry kind-value nested" id="gen.Decl.as_trait">
 <div class="sig">pub fn Decl::as_trait(Self) -&gt; TraitView? <a class="anchor" href="#gen.Decl.as_trait" aria-label="Link to Decl::as_trait">#</a></div>
 <div class="desc"><p>Project a <code>Decl</code> into a <code>TraitView</code> when its underlying AST is a <code>TopTrait</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.Decl.as_type_alias">
+<div class="sig">pub fn Decl::as_type_alias(Self) -&gt; TypeAliasView? <a class="anchor" href="#gen.Decl.as_type_alias" aria-label="Link to Decl::as_type_alias">#</a></div>
+<div class="desc"><p>Project a <code>Decl</code> into a <code>TypeAliasView</code> when its underlying AST is a type alias definition.</p></div>
 </div>
 <div class="entry kind-value nested" id="gen.Decl.attrs">
 <div class="sig">pub fn Decl::attrs(Self) -&gt; @list.List[@attribute.Attribute] <a class="anchor" href="#gen.Decl.attrs" aria-label="Link to Decl::attrs">#</a></div>
@@ -693,6 +921,18 @@ guard @gen.read(&quot;models.mbt&quot;, source) is [decl] else {
 abort(&quot;one declaration&quot;)
 }
 inspect(@attr.find(decl.attrs(), &quot;demo.describe&quot;) is Some(_), content=&quot;true&quot;)</code></pre></div>
+</div>
+<div class="entry kind-value nested" id="gen.Decl.doc">
+<div class="sig">pub fn Decl::doc(Self) -&gt; String <a class="anchor" href="#gen.Decl.doc" aria-label="Link to Decl::doc">#</a></div>
+<div class="desc"><p>Cleaned <code>///</code> doc comment attached to this declaration, joined with <code>\n</code>, or empty string when undocumented.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.Decl.field_docs">
+<div class="sig">pub fn Decl::field_docs(Self) -&gt; Map[String, String] <a class="anchor" href="#gen.Decl.field_docs" aria-label="Link to Decl::field_docs">#</a></div>
+<div class="desc"><p>Cleaned <code>///</code> doc comments for each field of a record struct declaration, keyed by field name.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.Decl.field_spans">
+<div class="sig">pub fn Decl::field_spans(Self) -&gt; Array[(String, DeclSpan)] <a class="anchor" href="#gen.Decl.field_spans" aria-label="Link to Decl::field_spans">#</a></div>
+<div class="desc"><p>Source spans for each field of a record struct declaration, in source order.</p></div>
 </div>
 <div class="entry kind-value nested" id="gen.Decl.file">
 <div class="sig">pub fn Decl::file(Self) -&gt; String <a class="anchor" href="#gen.Decl.file" aria-label="Link to Decl::file">#</a></div>
@@ -746,6 +986,36 @@ _ =&gt; &quot;not a tuple struct&quot;
 },
 content=&quot;tuple of 3&quot;,
 )</code></pre></div>
+</div>
+<div class="entry kind-value nested" id="gen.Decl.span">
+<div class="sig">pub fn Decl::span(Self) -&gt; DeclSpan <a class="anchor" href="#gen.Decl.span" aria-label="Link to Decl::span">#</a></div>
+<div class="desc"><p>Exact source span of this declaration (<code>line</code>, <code>column</code>, <code>start</code>, <code>end</code>).</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.Decl.type_params">
+<div class="sig">pub fn Decl::type_params(Self) -&gt; Array[TypeParam] <a class="anchor" href="#gen.Decl.type_params" aria-label="Link to Decl::type_params">#</a></div>
+<div class="desc"><p>The full generic parameters and trait bounds of a declaration, e.g. <code>[{ name: &quot;T&quot;, bounds: [&quot;Show&quot;, &quot;Hash&quot;] }]</code> for <code>fn[T : Show + Hash] ...</code>.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="gen.DeclSpan">
+<div class="sig">pub(all) struct DeclSpan { <a class="anchor" href="#gen.DeclSpan" aria-label="Link to DeclSpan">#</a></div>
+<div class="desc"><p>Exact source span of a declaration or field: 1-based start line and column together with character offsets <code>[start, end)</code> in the source text.</p></div>
+<ul class="params">
+<li><span class="pname">line</span> : Int32</li>
+<li><span class="pname">column</span> : Int32</li>
+<li><span class="pname">start</span> : Int32</li>
+<li><span class="pname">end</span> : Int32</li>
+</ul>
+<div class="entry kind-value nested" id="gen.DeclSpan.equal">
+<div class="sig">pub fn DeclSpan::equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.DeclSpan.equal" aria-label="Link to DeclSpan::equal">#</a></div>
+<div class="desc"><p>Whether two values are equal, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.DeclSpan.not_equal">
+<div class="sig">pub fn DeclSpan::not_equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.DeclSpan.not_equal" aria-label="Link to DeclSpan::not_equal">#</a></div>
+<div class="desc"><p>Whether two values differ, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.DeclSpan.to_repr">
+<div class="sig">pub fn DeclSpan::to_repr(Self) -&gt; @debug.Repr <a class="anchor" href="#gen.DeclSpan.to_repr" aria-label="Link to DeclSpan::to_repr">#</a></div>
+<div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
 </div>
 </div>
 <div class="entry kind-type" id="gen.Field">
@@ -805,6 +1075,74 @@ content=&quot;tuple of 3&quot;,
 <div class="entry kind-value nested" id="gen.LintFinding.to_string">
 <div class="sig">pub fn LintFinding::to_string(Self) -&gt; String <a class="anchor" href="#gen.LintFinding.to_string" aria-label="Link to LintFinding::to_string">#</a></div>
 <div class="desc"><p>The value as a string, as &lt;code&gt;Show&lt;/code&gt; defines it.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="gen.OriginEntry">
+<div class="sig">pub(all) struct OriginEntry { <a class="anchor" href="#gen.OriginEntry" aria-label="Link to OriginEntry">#</a></div>
+<div class="desc"><p>One source-origin anchor mapping a 1-based inclusive line range <code>[gen_start, gen_end]</code> in a generated <code>.g.mbt</code> file back to the hand-written source location <code>(source_file, source_line, source_column)</code> and <code>#ns.attr</code>.</p></div>
+<ul class="params">
+<li><span class="pname">gen_start</span> : Int32</li>
+<li><span class="pname">gen_end</span> : Int32</li>
+<li><span class="pname">source_file</span> : String</li>
+<li><span class="pname">source_line</span> : Int32</li>
+<li><span class="pname">source_column</span> : Int32</li>
+<li><span class="pname">attr</span> : String</li>
+</ul>
+<div class="entry kind-value nested" id="gen.OriginEntry.equal">
+<div class="sig">pub fn OriginEntry::equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.OriginEntry.equal" aria-label="Link to OriginEntry::equal">#</a></div>
+<div class="desc"><p>Whether two values are equal, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginEntry.not_equal">
+<div class="sig">pub fn OriginEntry::not_equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.OriginEntry.not_equal" aria-label="Link to OriginEntry::not_equal">#</a></div>
+<div class="desc"><p>Whether two values differ, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginEntry.to_repr">
+<div class="sig">pub fn OriginEntry::to_repr(Self) -&gt; @debug.Repr <a class="anchor" href="#gen.OriginEntry.to_repr" aria-label="Link to OriginEntry::to_repr">#</a></div>
+<div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="gen.OriginMap">
+<div class="sig">type OriginMap <a class="anchor" href="#gen.OriginMap" aria-label="Link to OriginMap">#</a></div>
+<div class="desc"><p>Reverse mapping from generated <code>.g.mbt</code> line numbers back to the source <code>#ns.attr</code> declaration locations that produced them.</p></div>
+<div class="entry kind-value nested" id="gen.OriginMap.entries">
+<div class="sig">pub fn OriginMap::entries(Self) -&gt; ArrayView[OriginEntry] <a class="anchor" href="#gen.OriginMap.entries" aria-label="Link to OriginMap::entries">#</a></div>
+<div class="desc"><p>All recorded origin entries in insertion order.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.equal">
+<div class="sig">pub fn OriginMap::equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.OriginMap.equal" aria-label="Link to OriginMap::equal">#</a></div>
+<div class="desc"><p>Whether two values are equal, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.format_loc">
+<div class="sig">pub fn OriginMap::format_loc(Self, Int32) -&gt; String? <a class="anchor" href="#gen.OriginMap.format_loc" aria-label="Link to OriginMap::format_loc">#</a></div>
+<div class="desc"><p>Format the mapped source location for <code>gen_line</code> as <code>file:line:column</code> (plus <code> (#attr)</code> when an attribute name was recorded).</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.length">
+<div class="sig">pub fn OriginMap::length(Self) -&gt; Int32 <a class="anchor" href="#gen.OriginMap.length" aria-label="Link to OriginMap::length">#</a></div>
+<div class="desc"><p>Number of recorded origin ranges.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.lookup">
+<div class="sig">pub fn OriginMap::lookup(Self, Int32) -&gt; OriginEntry? <a class="anchor" href="#gen.OriginMap.lookup" aria-label="Link to OriginMap::lookup">#</a></div>
+<div class="desc"><p>Look up the source origin entry covering 1-based generated line <code>gen_line</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.new">
+<div class="sig">pub fn OriginMap::new() -&gt; Self <a class="anchor" href="#gen.OriginMap.new" aria-label="Link to OriginMap::new">#</a></div>
+<div class="desc"><p>Create an empty <code>OriginMap</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.not_equal">
+<div class="sig">pub fn OriginMap::not_equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.OriginMap.not_equal" aria-label="Link to OriginMap::not_equal">#</a></div>
+<div class="desc"><p>Whether two values differ, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.record">
+<div class="sig">pub fn OriginMap::record(Self, gen_start~ : Int32, gen_end~ : Int32, source_file~ : String, source_line~ : Int32, source_column~ : Int32, attr? : String) -&gt; Unit <a class="anchor" href="#gen.OriginMap.record" aria-label="Link to OriginMap::record">#</a></div>
+<div class="desc"><p>Record a generated line range <code>[gen_start, gen_end]</code> produced from <code>(source_file, source_line, source_column)</code> and optional <code>attr</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.record_decl">
+<div class="sig">pub fn OriginMap::record_decl(Self, gen_start~ : Int32, gen_end~ : Int32, Decl, attr? : String) -&gt; Unit <a class="anchor" href="#gen.OriginMap.record_decl" aria-label="Link to OriginMap::record_decl">#</a></div>
+<div class="desc"><p>Record a generated line range <code>[gen_start, gen_end]</code> directly from a <code>Decl</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.OriginMap.to_repr">
+<div class="sig">pub fn OriginMap::to_repr(Self) -&gt; @debug.Repr <a class="anchor" href="#gen.OriginMap.to_repr" aria-label="Link to OriginMap::to_repr">#</a></div>
+<div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
 </div>
 </div>
 <div class="entry kind-type" id="gen.Param">
@@ -902,6 +1240,21 @@ content=&quot;empty, tuple of 1, tuple of 2, record of 2&quot;,
 <div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
 </div>
 </div>
+<div class="entry kind-type" id="gen.SuberrorView">
+<div class="sig">pub(all) struct SuberrorView { <a class="anchor" href="#gen.SuberrorView" aria-label="Link to SuberrorView">#</a></div>
+<div class="desc"><p>First-class structured reflection view of a <code>suberror</code> declaration read off <code>Decl::Other</code>, carrying its payload cases, visibility, doc comment and span.</p></div>
+<ul class="params">
+<li><span class="pname">name</span> : String</li>
+<li><span class="pname">cases</span> : Array[Case]</li>
+<li><span class="pname">public</span> : Bool</li>
+<li><span class="pname">open</span> : Bool</li>
+<li><span class="pname">all</span> : Bool</li>
+<li><span class="pname">doc</span> : String</li>
+<li><span class="pname">span</span> : DeclSpan</li>
+<li><span class="pname">attrs</span> : @list.List[@attribute.Attribute]</li>
+<li><span class="pname">file</span> : String</li>
+</ul>
+</div>
 <div class="entry kind-type" id="gen.TraitMethod">
 <div class="sig">pub(all) struct TraitMethod { <a class="anchor" href="#gen.TraitMethod" aria-label="Link to TraitMethod">#</a></div>
 <div class="desc"><p>One method signature inside a <code>trait</code> declaration.</p></div>
@@ -925,6 +1278,40 @@ content=&quot;empty, tuple of 1, tuple of 2, record of 2&quot;,
 <li><span class="pname">file</span> : String</li>
 </ul>
 </div>
+<div class="entry kind-type" id="gen.TypeAliasView">
+<div class="sig">pub(all) struct TypeAliasView { <a class="anchor" href="#gen.TypeAliasView" aria-label="Link to TypeAliasView">#</a></div>
+<div class="desc"><p>First-class structured reflection view of a <code>typealias</code> / <code>type T = Target</code> declaration read off <code>Decl::Other</code>.</p></div>
+<ul class="params">
+<li><span class="pname">name</span> : String</li>
+<li><span class="pname">params</span> : Array[String]</li>
+<li><span class="pname">target</span> : String</li>
+<li><span class="pname">public</span> : Bool</li>
+<li><span class="pname">doc</span> : String</li>
+<li><span class="pname">span</span> : DeclSpan</li>
+<li><span class="pname">attrs</span> : @list.List[@attribute.Attribute]</li>
+<li><span class="pname">file</span> : String</li>
+</ul>
+</div>
+<div class="entry kind-type" id="gen.TypeParam">
+<div class="sig">pub(all) struct TypeParam { <a class="anchor" href="#gen.TypeParam" aria-label="Link to TypeParam">#</a></div>
+<div class="desc"><p>One generic type parameter together with its trait bounds, e.g. <code>T : Show + Hash</code>.</p></div>
+<ul class="params">
+<li><span class="pname">name</span> : String</li>
+<li><span class="pname">bounds</span> : Array[String]</li>
+</ul>
+<div class="entry kind-value nested" id="gen.TypeParam.equal">
+<div class="sig">pub fn TypeParam::equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.TypeParam.equal" aria-label="Link to TypeParam::equal">#</a></div>
+<div class="desc"><p>Whether two values are equal, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.TypeParam.not_equal">
+<div class="sig">pub fn TypeParam::not_equal(Self, Self) -&gt; Bool <a class="anchor" href="#gen.TypeParam.not_equal" aria-label="Link to TypeParam::not_equal">#</a></div>
+<div class="desc"><p>Whether two values differ, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="gen.TypeParam.to_repr">
+<div class="sig">pub fn TypeParam::to_repr(Self) -&gt; @debug.Repr <a class="anchor" href="#gen.TypeParam.to_repr" aria-label="Link to TypeParam::to_repr">#</a></div>
+<div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
+</div>
+</div>
 <h3 class="group-head" id="gen-traits">Traits</h3>
 <div class="entry kind-type" id="gen.Generator">
 <div class="sig">pub(open) trait Generator { <a class="anchor" href="#gen.Generator" aria-label="Link to Generator">#</a></div>
@@ -943,9 +1330,11 @@ content=&quot;empty, tuple of 1, tuple of 2, record of 2&quot;,
 <div class="desc"><p>Open static AST lint contract: implement <code>check</code> to inspect parsed declarations and report findings without mutating user source.</p></div>
 <div class="entry kind-value nested" id="gen.LintRule.check">
 <div class="sig">fn check(Self, ArrayView[Decl]) -&gt; Array[LintFinding] <a class="anchor" href="#gen.LintRule.check" aria-label="Link to LintRule::check">#</a></div>
+<div class="desc"><p>Inspect <code>decls</code> and return any static analysis findings.</p></div>
 </div>
 <div class="entry kind-value nested" id="gen.LintRule.name">
 <div class="sig">fn name(Self) -&gt; String <a class="anchor" href="#gen.LintRule.name" aria-label="Link to LintRule::name">#</a></div>
+<div class="desc"><p>Short, stable rule identifier included in each <code>LintFinding</code>.</p></div>
 </div>
 </div>
 <h3 class="group-head" id="gen-errors">Errors</h3>
@@ -974,11 +1363,82 @@ content=&quot;empty, tuple of 1, tuple of 2, record of 2&quot;,
 <h2>cli<span class="path">moonbitstack/moonast/cli</span></h2>
 <p class="about">The command line of a generator binary: it reads the inputs, has <code>moonast/gen</code> render them, and writes the output or reports that it is stale.</p>
 <h3 class="group-head" id="cli-values">Values</h3>
+<div class="entry kind-value" id="cli.content_digest">
+<div class="sig">pub fn content_digest(String) -&gt; String <a class="anchor" href="#cli.content_digest" aria-label="Link to content_digest">#</a></div>
+<div class="desc"><p>Deterministic 64-bit FNV-1a content digest (16 lowercase hex chars) computed over <code>LF</code>-normalized text so <code>CRLF</code> checkouts hash identically to <code>LF</code>.</p></div>
+</div>
+<div class="entry kind-value" id="cli.gen_config">
+<div class="sig">pub fn gen_config(check? : Bool, verify_syntax? : Bool, use_cache? : Bool, multi_file? : Bool, suffix? : String) -&gt; GenConfig <a class="anchor" href="#cli.gen_config" aria-label="Link to gen_config">#</a></div>
+<div class="desc"><p>Default preset constructor for <code>GenConfig</code> (<code>check=false</code>, <code>verify_syntax=true</code>, <code>use_cache=true</code>, <code>multi_file=false</code>, <code>suffix=&quot;.g.mbt&quot;</code>).</p></div>
+</div>
+<div class="entry kind-value" id="cli.inputs_digest">
+<div class="sig">pub fn inputs_digest(String, ArrayView[(String, String)]) -&gt; String <a class="anchor" href="#cli.inputs_digest" aria-label="Link to inputs_digest">#</a></div>
+<div class="desc"><p>Deterministic composite digest over a generator name and ordered <code>(filename, source)</code> inputs.</p></div>
+</div>
+<div class="entry kind-value" id="cli.normalize_lf">
+<div class="sig">pub fn normalize_lf(String) -&gt; String <a class="anchor" href="#cli.normalize_lf" aria-label="Link to normalize_lf">#</a></div>
+<div class="desc"><p>Normalize Windows <code>CRLF</code> line endings to Unix <code>LF</code> for deterministic comparison and content hashing across platforms.</p></div>
+</div>
+<div class="entry kind-value" id="cli.resolve_config">
+<div class="sig">pub fn resolve_config(base? : GenConfig, config? : GenConfig, check? : Bool, verify_syntax? : Bool, use_cache? : Bool, multi_file? : Bool, suffix? : String, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[GenConfig]) -&gt; GenConfig <a class="anchor" href="#cli.resolve_config" aria-label="Link to resolve_config">#</a></div>
+<div class="desc"><p>Resolve a <code>GenConfig</code> across <code>Preset &lt; Config &lt; Flat</code> precedence layers using <code>@moonknob.Merge</code>.</p></div>
+</div>
 <div class="entry kind-value" id="cli.run">
 <div class="sig">pub async fn run(&amp;@gen.Generator, ArrayView[String]) -&gt; Unit <a class="anchor" href="#cli.run" aria-label="Link to run">#</a></div>
 <div class="desc"><p>Run <code>generator</code> the way a dev_build rule calls it: read every input, render them, and write the output; with <code>--check</code>, only compare and refuse when the output is stale. <code>args</code> are the arguments after the program name; <code>-C &lt;dir&gt;</code> makes relative paths relative to <code>dir</code>.</p></div>
 </div>
-
+<div class="entry kind-value" id="cli.run_with">
+<div class="sig">pub async fn run_with(&amp;@gen.Generator, ArrayView[String], config? : GenConfig, check? : Bool, verify_syntax? : Bool, use_cache? : Bool, multi_file? : Bool, suffix? : String, cache? : DigestCache) -&gt; Unit <a class="anchor" href="#cli.run_with" aria-label="Link to run_with">#</a></div>
+<div class="desc"><p>Run <code>generator</code> with explicit <code>@moonknob.Merge</code> configuration (<code>GenConfig</code> + flat overrides), optional <code>DigestCache</code> and multi-file directory output mode.</p></div>
+</div>
+<h3 class="group-head" id="cli-types">Types</h3>
+<div class="entry kind-type" id="cli.DigestCache">
+<div class="sig">type DigestCache <a class="anchor" href="#cli.DigestCache" aria-label="Link to DigestCache">#</a></div>
+<div class="desc"><p>Content-hash incremental build cache that skips disk writes when an output file already exists with identical normalized content, preserving <code>mtime</code> and preventing unnecessary downstream rebuild cascades.</p></div>
+<div class="entry kind-value nested" id="cli.DigestCache.is_fresh">
+<div class="sig">pub fn DigestCache::is_fresh(Self, String, String) -&gt; Bool <a class="anchor" href="#cli.DigestCache.is_fresh" aria-label="Link to DigestCache::is_fresh">#</a></div>
+<div class="desc"><p>Whether <code>output</code> was already recorded with the exact <code>input_digest</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="cli.DigestCache.len">
+<div class="sig">pub fn DigestCache::len(Self) -&gt; Int32 <a class="anchor" href="#cli.DigestCache.len" aria-label="Link to DigestCache::len">#</a></div>
+<div class="desc"><p>Number of output paths tracked in this cache.</p></div>
+</div>
+<div class="entry kind-value nested" id="cli.DigestCache.new">
+<div class="sig">pub fn DigestCache::new() -&gt; Self <a class="anchor" href="#cli.DigestCache.new" aria-label="Link to DigestCache::new">#</a></div>
+<div class="desc"><p>Create an empty <code>DigestCache</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="cli.DigestCache.record">
+<div class="sig">pub fn DigestCache::record(Self, String, String, String) -&gt; Unit <a class="anchor" href="#cli.DigestCache.record" aria-label="Link to DigestCache::record">#</a></div>
+<div class="desc"><p>Record the latest <code>(input_digest, output_digest)</code> pair for <code>output</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="cli.DigestCache.should_write">
+<div class="sig">pub fn DigestCache::should_write(Self, String, String?, String) -&gt; Bool <a class="anchor" href="#cli.DigestCache.should_write" aria-label="Link to DigestCache::should_write">#</a></div>
+<div class="desc"><p>Decide whether <code>output</code> must be written to disk given optional <code>existing</code> file text and freshly <code>rendered</code> text. Returns <code>false</code> (skipping the write to preserve <code>mtime</code>) when <code>existing</code> matches <code>rendered</code> in both content digest and LF-normalized text.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="cli.GenConfig">
+<div class="sig">pub(all) struct GenConfig { <a class="anchor" href="#cli.GenConfig" aria-label="Link to GenConfig">#</a></div>
+<div class="desc"><p>Configuration knobs for generator CLI execution, merged across presets, record configs and flat call-site overrides via <code>@moonknob.Merge</code>.</p></div>
+<ul class="params">
+<li><span class="pname">check</span> : Bool</li>
+<li><span class="pname">verify_syntax</span> : Bool</li>
+<li><span class="pname">use_cache</span> : Bool</li>
+<li><span class="pname">multi_file</span> : Bool</li>
+<li><span class="pname">suffix</span> : String</li>
+</ul>
+<div class="entry kind-value nested" id="cli.GenConfig.equal">
+<div class="sig">pub fn GenConfig::equal(Self, Self) -&gt; Bool <a class="anchor" href="#cli.GenConfig.equal" aria-label="Link to GenConfig::equal">#</a></div>
+<div class="desc"><p>Whether two values are equal, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="cli.GenConfig.not_equal">
+<div class="sig">pub fn GenConfig::not_equal(Self, Self) -&gt; Bool <a class="anchor" href="#cli.GenConfig.not_equal" aria-label="Link to GenConfig::not_equal">#</a></div>
+<div class="desc"><p>Whether two values differ, as &lt;code&gt;Eq&lt;/code&gt; defines it.</p></div>
+</div>
+<div class="entry kind-value nested" id="cli.GenConfig.to_repr">
+<div class="sig">pub fn GenConfig::to_repr(Self) -&gt; @debug.Repr <a class="anchor" href="#cli.GenConfig.to_repr" aria-label="Link to GenConfig::to_repr">#</a></div>
+<div class="desc"><p>The value as a &lt;code&gt;Repr&lt;/code&gt;, as &lt;code&gt;Debug&lt;/code&gt; defines it.</p></div>
+</div>
+</div>
 
 <h3 class="group-head" id="cli-errors">Errors</h3>
 <div class="entry kind-error" id="cli.Refused">
@@ -1002,6 +1462,236 @@ content=&quot;empty, tuple of 1, tuple of 2, record of 2&quot;,
 <div class="desc"><p>The value as a string, as &lt;code&gt;Show&lt;/code&gt; defines it.</p></div>
 </div>
 </div>
+</section>
+<section class="pkg" id="pkg-visit">
+<span class="num-index">PLATE V</span>
+<h2>visit<span class="path">moonbitstack/moonast/visit</span></h2>
+<p class="about">Typed read-only <code>Visitor</code> and pure immutable <code>Folder</code> traversals over official <code>@syntax</code> trees.</p>
+<h3 class="group-head" id="visit-values">Values</h3>
+<div class="entry kind-value" id="visit.fold_all">
+<div class="sig">pub fn[F : Folder] fold_all(F, @list.List[@syntax.Impl]) -&gt; @list.List[@syntax.Impl] <a class="anchor" href="#visit.fold_all" aria-label="Link to fold_all">#</a></div>
+<div class="desc"><p>Rewrite every top-level declaration in <code>impls</code> in order.</p></div>
+</div>
+<div class="entry kind-value" id="visit.fold_expr_children">
+<div class="sig">pub fn[F : Folder] fold_expr_children(F, @syntax.Expr) -&gt; @syntax.Expr <a class="anchor" href="#visit.fold_expr_children" aria-label="Link to fold_expr_children">#</a></div>
+<div class="desc"><p>Pure recursive rewrite of all children of a <code>@syntax.Expr</code>.</p></div>
+</div>
+<div class="entry kind-value" id="visit.fold_impl_children">
+<div class="sig">pub fn[F : Folder] fold_impl_children(F, @syntax.Impl) -&gt; @syntax.Impl <a class="anchor" href="#visit.fold_impl_children" aria-label="Link to fold_impl_children">#</a></div>
+<div class="desc"><p>Pure recursive rewrite of all children of a top-level <code>@syntax.Impl</code>.</p></div>
+</div>
+<div class="entry kind-value" id="visit.fold_pat_children">
+<div class="sig">pub fn[F : Folder] fold_pat_children(F, @syntax.Pattern) -&gt; @syntax.Pattern <a class="anchor" href="#visit.fold_pat_children" aria-label="Link to fold_pat_children">#</a></div>
+<div class="desc"><p>Pure recursive rewrite of all children of a <code>@syntax.Pattern</code>.</p></div>
+</div>
+<div class="entry kind-value" id="visit.fold_type_children">
+<div class="sig">pub fn[F : Folder] fold_type_children(F, @syntax.Type) -&gt; @syntax.Type <a class="anchor" href="#visit.fold_type_children" aria-label="Link to fold_type_children">#</a></div>
+<div class="desc"><p>Pure recursive rewrite of all children of a <code>@syntax.Type</code>.</p></div>
+</div>
+<div class="entry kind-value" id="visit.visit_all">
+<div class="sig">pub fn[V : Visitor] visit_all(V, @list.List[@syntax.Impl]) -&gt; Unit <a class="anchor" href="#visit.visit_all" aria-label="Link to visit_all">#</a></div>
+<div class="desc"><p>Visit every top-level declaration in <code>impls</code> in order.</p></div>
+</div>
+<div class="entry kind-value" id="visit.walk_expr">
+<div class="sig">pub fn[V : Visitor] walk_expr(V, @syntax.Expr) -&gt; Unit <a class="anchor" href="#visit.walk_expr" aria-label="Link to walk_expr">#</a></div>
+<div class="desc"><p>Default recursive descent over all child nodes of a <code>@syntax.Expr</code>.</p></div>
+</div>
+<div class="entry kind-value" id="visit.walk_impl">
+<div class="sig">pub fn[V : Visitor] walk_impl(V, @syntax.Impl) -&gt; Unit <a class="anchor" href="#visit.walk_impl" aria-label="Link to walk_impl">#</a></div>
+<div class="desc"><p>Default recursive descent over all child nodes of a top-level <code>@syntax.Impl</code>.</p></div>
+</div>
+<div class="entry kind-value" id="visit.walk_pat">
+<div class="sig">pub fn[V : Visitor] walk_pat(V, @syntax.Pattern) -&gt; Unit <a class="anchor" href="#visit.walk_pat" aria-label="Link to walk_pat">#</a></div>
+<div class="desc"><p>Default recursive descent over all child nodes of a <code>@syntax.Pattern</code>.</p></div>
+</div>
+<div class="entry kind-value" id="visit.walk_type">
+<div class="sig">pub fn[V : Visitor] walk_type(V, @syntax.Type) -&gt; Unit <a class="anchor" href="#visit.walk_type" aria-label="Link to walk_type">#</a></div>
+<div class="desc"><p>Default recursive descent over all child nodes of a <code>@syntax.Type</code>.</p></div>
+</div>
+
+<h3 class="group-head" id="visit-traits">Traits</h3>
+<div class="entry kind-type" id="visit.Folder">
+<div class="sig">pub(open) trait Folder { <a class="anchor" href="#visit.Folder" aria-label="Link to Folder">#</a></div>
+<div class="desc"><p>Pure immutable AST rewriter over official <code>@syntax</code> nodes (<code>Impl</code>, <code>Expr</code>, <code>Pattern</code>, <code>Type</code>). Implement only the hooks you want to transform and call <code>fold_impl_children</code> / <code>fold_expr_children</code> / <code>fold_pat_children</code> / <code>fold_type_children</code> to recursively rewrite children. An empty <code>impl</code> is the exact identity transform.</p></div>
+<div class="entry kind-value nested" id="visit.Folder.fold_expr">
+<div class="sig">fn fold_expr(Self, @syntax.Expr) -&gt; @syntax.Expr = _ <a class="anchor" href="#visit.Folder.fold_expr" aria-label="Link to Folder::fold_expr">#</a></div>
+<div class="desc"><p>Rewrite an expression (<code>@syntax.Expr</code>).</p></div>
+</div>
+<div class="entry kind-value nested" id="visit.Folder.fold_impl">
+<div class="sig">fn fold_impl(Self, @syntax.Impl) -&gt; @syntax.Impl = _ <a class="anchor" href="#visit.Folder.fold_impl" aria-label="Link to Folder::fold_impl">#</a></div>
+<div class="desc"><p>Rewrite a top-level declaration (<code>@syntax.Impl</code>).</p></div>
+</div>
+<div class="entry kind-value nested" id="visit.Folder.fold_pat">
+<div class="sig">fn fold_pat(Self, @syntax.Pattern) -&gt; @syntax.Pattern = _ <a class="anchor" href="#visit.Folder.fold_pat" aria-label="Link to Folder::fold_pat">#</a></div>
+<div class="desc"><p>Rewrite a pattern (<code>@syntax.Pattern</code>).</p></div>
+</div>
+<div class="entry kind-value nested" id="visit.Folder.fold_type">
+<div class="sig">fn fold_type(Self, @syntax.Type) -&gt; @syntax.Type = _ <a class="anchor" href="#visit.Folder.fold_type" aria-label="Link to Folder::fold_type">#</a></div>
+<div class="desc"><p>Rewrite a type annotation (<code>@syntax.Type</code>).</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="visit.Visitor">
+<div class="sig">pub(open) trait Visitor { <a class="anchor" href="#visit.Visitor" aria-label="Link to Visitor">#</a></div>
+<div class="desc"><p>Read-only recursive visitor over official <code>@syntax</code> AST nodes (<code>Impl</code>, <code>Expr</code>, <code>Pattern</code>, <code>Type</code>). Implement only the hooks you care about and call <code>walk_impl</code> / <code>walk_expr</code> / <code>walk_pat</code> / <code>walk_type</code> to continue descending into children.</p></div>
+<div class="entry kind-value nested" id="visit.Visitor.visit_expr">
+<div class="sig">fn visit_expr(Self, @syntax.Expr) -&gt; Unit = _ <a class="anchor" href="#visit.Visitor.visit_expr" aria-label="Link to Visitor::visit_expr">#</a></div>
+<div class="desc"><p>Visit an expression (<code>@syntax.Expr</code>).</p></div>
+</div>
+<div class="entry kind-value nested" id="visit.Visitor.visit_impl">
+<div class="sig">fn visit_impl(Self, @syntax.Impl) -&gt; Unit = _ <a class="anchor" href="#visit.Visitor.visit_impl" aria-label="Link to Visitor::visit_impl">#</a></div>
+<div class="desc"><p>Visit a top-level declaration (<code>@syntax.Impl</code>).</p></div>
+</div>
+<div class="entry kind-value nested" id="visit.Visitor.visit_pat">
+<div class="sig">fn visit_pat(Self, @syntax.Pattern) -&gt; Unit = _ <a class="anchor" href="#visit.Visitor.visit_pat" aria-label="Link to Visitor::visit_pat">#</a></div>
+<div class="desc"><p>Visit a pattern (<code>@syntax.Pattern</code>).</p></div>
+</div>
+<div class="entry kind-value nested" id="visit.Visitor.visit_type">
+<div class="sig">fn visit_type(Self, @syntax.Type) -&gt; Unit = _ <a class="anchor" href="#visit.Visitor.visit_type" aria-label="Link to Visitor::visit_type">#</a></div>
+<div class="desc"><p>Visit a type annotation (<code>@syntax.Type</code>).</p></div>
+</div>
+</div>
+
+</section>
+<section class="pkg" id="pkg-derive">
+<span class="num-index">PLATE VI</span>
+<h2>derive<span class="path">moonbitstack/moonast/derive</span></h2>
+<p class="about">Zero-boilerplate <code>#derive</code> combinators for product and sum types, self-hosting <code>#ast.attr</code> binding, and <code>#knob.config</code> derivation.</p>
+<h3 class="group-head" id="derive-values">Values</h3>
+<div class="entry kind-value" id="derive.fold_fields">
+<div class="sig">pub fn fold_fields(ArrayView[@gen.Field], @quote.Code, (@quote.Code, @gen.Field, Int32) -&gt; @quote.Code raise) -&gt; @quote.Code raise <a class="anchor" href="#derive.fold_fields" aria-label="Link to fold_fields">#</a></div>
+<div class="desc"><p>Left-fold a struct&#x27;s fields from an initial <code>@quote.Code</code> accumulator using <code>step(acc, field, index)</code>, useful for deriving <code>Eq</code>, <code>Hash</code>, <code>Compare</code> or validation chains.</p></div>
+</div>
+<div class="entry kind-value" id="derive.impl_header_with_bounds">
+<div class="sig">pub fn impl_header_with_bounds(DeriveInput, String, extra_bounds? : Array[String], method_name? : String) -&gt; String <a class="anchor" href="#derive.impl_header_with_bounds" aria-label="Link to impl_header_with_bounds">#</a></div>
+<div class="desc"><p>Synthesize a complete <code>impl</code> header with automatically inferred trait bounds for every generic type parameter, e.g. <code>pub impl[A : Show, B : Show] Show for Pair[A, B]</code> (or ending with <code> with fn &lt;method_name&gt;</code> when <code>method_name</code> is non-empty).</p></div>
+</div>
+<div class="entry kind-value" id="derive.map_fields">
+<div class="sig">pub fn map_fields(ArrayView[@gen.Field], (@gen.Field, Int32) -&gt; @quote.Code raise) -&gt; Array[@quote.Code] raise <a class="anchor" href="#derive.map_fields" aria-label="Link to map_fields">#</a></div>
+<div class="desc"><p>Map each field of a record struct (together with its 0-based index) into a generated <code>@quote.Code</code> fragment, preserving source field order.</p></div>
+</div>
+<div class="entry kind-value" id="derive.match_variants">
+<div class="sig">pub fn match_variants(String, ArrayView[@gen.Case], (@gen.Case, Int32) -&gt; @quote.Code raise, bind_prefix? : String) -&gt; @quote.Code raise <a class="anchor" href="#derive.match_variants" aria-label="Link to match_variants">#</a></div>
+<div class="desc"><p>Build a complete <code>match &lt;subject&gt; { ... }</code> expression over every variant in <code>cases</code>, invoking <code>arm(case_, index)</code> to produce each arm&#x27;s body expression (with bindings matching <code>variant_pattern</code> / <code>variant_bindings</code>).</p></div>
+</div>
+<div class="entry kind-value" id="derive.record_literal">
+<div class="sig">pub fn record_literal(String, Array[(String, @quote.Code)]) -&gt; @quote.Code raise <a class="anchor" href="#derive.record_literal" aria-label="Link to record_literal">#</a></div>
+<div class="desc"><p>Synthesize a typed record construction expression <code>TypeName::{ field1: expr1, field2: expr2 }</code> (or <code>{ field1: expr1 }</code> when <code>type_name</code> is empty) from <code>(field_name, value_code)</code> pairs.</p></div>
+</div>
+<div class="entry kind-value" id="derive.run_deriver">
+<div class="sig">pub fn run_deriver(&amp;Deriver, Array[@gen.Decl]) -&gt; @quote.Code raise <a class="anchor" href="#derive.run_deriver" aria-label="Link to run_deriver">#</a></div>
+<div class="desc"><p>Run <code>deriver</code> over every type declaration in <code>decls</code> annotated with <code>deriver.attr_name()</code> and join the emitted declarations in source order.</p></div>
+</div>
+<div class="entry kind-value" id="derive.tuple_binds">
+<div class="sig">pub fn tuple_binds(Int32, prefix? : String) -&gt; Array[String] <a class="anchor" href="#derive.tuple_binds" aria-label="Link to tuple_binds">#</a></div>
+<div class="desc"><p>Generate positional destructuring binder names <code>[&quot;v0&quot;, &quot;v1&quot;, ...]</code> for a tuple struct or tuple variant of length <code>arity</code>.</p></div>
+</div>
+<div class="entry kind-value" id="derive.variant_bindings">
+<div class="sig">pub fn variant_bindings(@gen.Case, bind_prefix? : String) -&gt; Array[(String, String)] <a class="anchor" href="#derive.variant_bindings" aria-label="Link to variant_bindings">#</a></div>
+<div class="desc"><p>Return the <code>(payload_name, binder_name)</code> bindings introduced when destructuring <code>case_</code> with <code>variant_pattern</code>. For <code>Empty</code>, returns <code>[]</code>; for <code>Tuple(arity)</code>, returns <code>[(&quot;0&quot;, &quot;v0&quot;), ...]</code>; for <code>Record(fields)</code>, returns <code>[(field.name, &quot;v0&quot;), ...]</code>.</p></div>
+</div>
+<div class="entry kind-value" id="derive.variant_pattern">
+<div class="sig">pub fn variant_pattern(@gen.Case, bind_prefix? : String) -&gt; @quote.Code raise <a class="anchor" href="#derive.variant_pattern" aria-label="Link to variant_pattern">#</a></div>
+<div class="desc"><p>Synthesize a structured match pattern for an enum variant <code>case_</code>: <code>Empty</code> -&gt; <code>Name</code>, <code>Tuple(2)</code> -&gt; <code>Name(v0, v1)</code>, <code>Record([a, b])</code> -&gt; <code>Name(a=v0, b=v1)</code>.</p></div>
+</div>
+<div class="entry kind-value" id="derive.with_type_bounds">
+<div class="sig">pub fn with_type_bounds(ArrayView[String], ArrayView[String]) -&gt; String <a class="anchor" href="#derive.with_type_bounds" aria-label="Link to with_type_bounds">#</a></div>
+<div class="desc"><p>Format a generic quantifier bound list <code>[A : Show + Hash, B : Show + Hash]</code>, or <code>&quot;&quot;</code> when <code>params</code> is empty.</p></div>
+</div>
+<h3 class="group-head" id="derive-types">Types</h3>
+<div class="entry kind-type" id="derive.AttrDeriveGenerator">
+<div class="sig">pub struct AttrDeriveGenerator <a class="anchor" href="#derive.AttrDeriveGenerator" aria-label="Link to AttrDeriveGenerator">#</a></div>
+<div class="desc"><p>Self-hosting <code>#ast.attr(&quot;ns.name&quot;)</code> deriver that emits a complete <code>@attr.FromAttr</code> implementation for an annotated configuration struct.</p></div>
+<div class="entry kind-value nested" id="derive.AttrDeriveGenerator.new">
+<div class="sig">pub fn AttrDeriveGenerator::new() -&gt; Self <a class="anchor" href="#derive.AttrDeriveGenerator.new" aria-label="Link to AttrDeriveGenerator::new">#</a></div>
+<div class="desc"><p>Create an <code>AttrDeriveGenerator</code>.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="derive.DeriveInput">
+<div class="sig">pub(all) struct DeriveInput { <a class="anchor" href="#derive.DeriveInput" aria-label="Link to DeriveInput">#</a></div>
+<div class="desc"><p>Normalized type declaration input for <code>#derive</code> code generators, carrying the type name, generic parameters, visibility, body shape, doc comment, source span and annotations.</p></div>
+<ul class="params">
+<li><span class="pname">name</span> : String</li>
+<li><span class="pname">params</span> : Array[String]</li>
+<li><span class="pname">public</span> : Bool</li>
+<li><span class="pname">shape</span> : @gen.Shape</li>
+<li><span class="pname">doc</span> : String</li>
+<li><span class="pname">span</span> : @gen.DeclSpan</li>
+<li><span class="pname">attrs</span> : @list.List[@attribute.Attribute]</li>
+<li><span class="pname">file</span> : String</li>
+<li><span class="pname">decl</span> : @gen.Decl</li>
+</ul>
+<div class="entry kind-value nested" id="derive.DeriveInput.cases">
+<div class="sig">pub fn DeriveInput::cases(Self) -&gt; Array[@gen.Case] <a class="anchor" href="#derive.DeriveInput.cases" aria-label="Link to DeriveInput::cases">#</a></div>
+<div class="desc"><p>Enum variants when this input is an enum; empty otherwise.</p></div>
+</div>
+<div class="entry kind-value nested" id="derive.DeriveInput.fields">
+<div class="sig">pub fn DeriveInput::fields(Self) -&gt; Array[@gen.Field] <a class="anchor" href="#derive.DeriveInput.fields" aria-label="Link to DeriveInput::fields">#</a></div>
+<div class="desc"><p>Record fields when this input is a record struct; empty otherwise.</p></div>
+</div>
+<div class="entry kind-value nested" id="derive.DeriveInput.from_decl">
+<div class="sig">pub fn DeriveInput::from_decl(@gen.Decl) -&gt; Self? <a class="anchor" href="#derive.DeriveInput.from_decl" aria-label="Link to DeriveInput::from_decl">#</a></div>
+<div class="desc"><p>Extract a <code>DeriveInput</code> from any type declaration (<code>Struct</code>, <code>Enum</code>, tuple struct or empty struct). Returns <code>None</code> for non-type declarations.</p></div>
+</div>
+<div class="entry kind-value nested" id="derive.DeriveInput.self_type">
+<div class="sig">pub fn DeriveInput::self_type(Self) -&gt; String <a class="anchor" href="#derive.DeriveInput.self_type" aria-label="Link to DeriveInput::self_type">#</a></div>
+<div class="desc"><p>Render the type applied to its generic parameters, e.g. <code>Pair[A, B]</code> or <code>Point</code> when non-generic.</p></div>
+</div>
+</div>
+<div class="entry kind-type" id="derive.KnobDeriveGenerator">
+<div class="sig">pub struct KnobDeriveGenerator <a class="anchor" href="#derive.KnobDeriveGenerator" aria-label="Link to KnobDeriveGenerator">#</a></div>
+<div class="desc"><p>Derive generator for <code>#knob.config</code> structs: emits zero-boilerplate <code>knob_schema() -&gt; @moonknob.KnobSchema</code>, <code>@moonknob.Mergeable</code>, and a flat <code>resolve(...)</code> precedence helper (<code>Preset &lt; Config &lt; Flat</code>) in <code>.g.mbt</code>, allowing <code>moonknob</code> itself to stay zero-dependency.</p></div>
+<div class="entry kind-value nested" id="derive.KnobDeriveGenerator.new">
+<div class="sig">pub fn KnobDeriveGenerator::new() -&gt; Self <a class="anchor" href="#derive.KnobDeriveGenerator.new" aria-label="Link to KnobDeriveGenerator::new">#</a></div>
+<div class="desc"><p>Create a <code>KnobDeriveGenerator</code>.</p></div>
+</div>
+</div>
+<h3 class="group-head" id="derive-traits">Traits</h3>
+<div class="entry kind-type" id="derive.Deriver">
+<div class="sig">pub(open) trait Deriver { <a class="anchor" href="#derive.Deriver" aria-label="Link to Deriver">#</a></div>
+<div class="desc"><p>Open code-generation contract for deriving trait implementations or helper methods from a <code>DeriveInput</code>.</p></div>
+<div class="entry kind-value nested" id="derive.Deriver.attr_name">
+<div class="sig">fn attr_name(Self) -&gt; String <a class="anchor" href="#derive.Deriver.attr_name" aria-label="Link to Deriver::attr_name">#</a></div>
+<div class="desc"><p>Full attribute name that triggers this deriver, e.g. <code>&quot;ast.attr&quot;</code>.</p></div>
+</div>
+<div class="entry kind-value nested" id="derive.Deriver.expand">
+<div class="sig">fn expand(Self, DeriveInput) -&gt; @quote.Code raise <a class="anchor" href="#derive.Deriver.expand" aria-label="Link to Deriver::expand">#</a></div>
+<div class="desc"><p>Emit generated declarations for one annotated type.</p></div>
+</div>
+</div>
+
+</section>
+<section class="pkg" id="pkg-laws">
+<span class="num-index">PLATE VII</span>
+<h2>laws<span class="path">moonbitstack/moonast/laws</span></h2>
+<p class="about">Formal Z3-verified invariants for source spans, variadic splices, CRLF normalization, attribute key partitioning, and digest cache hits.</p>
+<h3 class="group-head" id="laws-values">Values</h3>
+<div class="entry kind-value" id="laws.law_attr_key_partition">
+<div class="sig">pub fn law_attr_key_partition(Bool, Bool) -&gt; Bool <a class="anchor" href="#laws.law_attr_key_partition" aria-label="Link to law_attr_key_partition">#</a></div>
+<div class="desc"><p>Every attribute key partitions exhaustively and mutually exclusively into required (0), optional (1), or unknown (2).</p></div>
+</div>
+<div class="entry kind-value" id="laws.law_crlf_norm_idempotent">
+<div class="sig">pub fn law_crlf_norm_idempotent(Int32, Int32) -&gt; Bool <a class="anchor" href="#laws.law_crlf_norm_idempotent" aria-label="Link to law_crlf_norm_idempotent">#</a></div>
+<div class="desc"><p>Normalizing CRLF line endings to LF is idempotent and preserves total line breaks.</p></div>
+</div>
+<div class="entry kind-value" id="laws.law_digest_cache_hit">
+<div class="sig">pub fn law_digest_cache_hit(Bool, Bool) -&gt; Bool <a class="anchor" href="#laws.law_digest_cache_hit" aria-label="Link to law_digest_cache_hit">#</a></div>
+<div class="desc"><p>Digest cache hit (<code>has_file &amp;&amp; same_digest</code>) skips disk writes monotonically while any miss triggers a write.</p></div>
+</div>
+<div class="entry kind-value" id="laws.law_span_merge_contains">
+<div class="sig">pub fn law_span_merge_contains(Int32, Int32, Int32, Int32) -&gt; Bool <a class="anchor" href="#laws.law_span_merge_contains" aria-label="Link to law_span_merge_contains">#</a></div>
+<div class="desc"><p>Merged source span encloses both input spans and stays well-formed.</p></div>
+</div>
+<div class="entry kind-value" id="laws.law_span_merge_idempotent">
+<div class="sig">pub fn law_span_merge_idempotent(Int32, Int32) -&gt; Bool <a class="anchor" href="#laws.law_span_merge_idempotent" aria-label="Link to law_span_merge_idempotent">#</a></div>
+<div class="desc"><p>Merging a valid span with itself preserves both endpoints.</p></div>
+</div>
+<div class="entry kind-value" id="laws.law_variadic_splice_len">
+<div class="sig">pub fn law_variadic_splice_len(Int32, Int32) -&gt; Bool <a class="anchor" href="#laws.law_variadic_splice_len" aria-label="Link to law_variadic_splice_len">#</a></div>
+<div class="desc"><p>Variadic splice <code>$xs*</code> replacing one hole in a list of <code>list_len &gt;= 1</code> items with <code>splice_len &gt;= 0</code> elements conserves exact count <code>list_len - 1 + splice_len</code>.</p></div>
+</div>
+
+
+
 </section>
     </div>
   </div>

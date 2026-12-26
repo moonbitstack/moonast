@@ -2,9 +2,17 @@
 package "moonbitstack/moonast/laws"
 
 // Values
+pub fn law_attr_key_partition(Bool, Bool) -> Bool
+
+pub fn law_crlf_norm_idempotent(Int32, Int32) -> Bool
+
+pub fn law_digest_cache_hit(Bool, Bool) -> Bool
+
 pub fn law_span_merge_contains(Int32, Int32, Int32, Int32) -> Bool
 
 pub fn law_span_merge_idempotent(Int32, Int32) -> Bool
+
+pub fn law_variadic_splice_len(Int32, Int32) -> Bool
 
 // Errors
 

@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "docs", "api.html")
 
-PACKAGES = ["quote", "attr", "gen", "cli"]
+PACKAGES = ["quote", "attr", "gen", "cli", "visit", "derive", "laws"]
 
 ABOUT = {
     "quote": "Templates: real MoonBit with <code>$holes</code>. A template is parsed with its "
@@ -30,6 +30,13 @@ ABOUT = {
     "cli": "The command line of a generator binary: it reads the inputs, has "
            "<code>moonast/gen</code> render them, and writes the output or reports that it "
            "is stale.",
+    "visit": "Typed read-only <code>Visitor</code> and pure immutable <code>Folder</code> "
+             "traversals over official <code>@syntax</code> trees.",
+    "derive": "Zero-boilerplate <code>#derive</code> combinators for product and sum types, "
+              "self-hosting <code>#ast.attr</code> binding, and <code>#knob.config</code> "
+              "derivation.",
+    "laws": "Formal Z3-verified invariants for source spans, variadic splices, CRLF "
+            "normalization, attribute key partitioning, and digest cache hits.",
 }
 
 TITLES = {
@@ -37,6 +44,9 @@ TITLES = {
     "attr": "attr",
     "gen": "gen",
     "cli": "cli",
+    "visit": "visit",
+    "derive": "derive",
+    "laws": "laws",
 }
 
 PLATES = {
@@ -44,6 +54,9 @@ PLATES = {
     "attr": "Plate II",
     "gen": "Plate III",
     "cli": "Plate IV",
+    "visit": "Plate V",
+    "derive": "Plate VI",
+    "laws": "Plate VII",
 }
 
 
@@ -87,7 +100,7 @@ def parse_mbti(text):
         if line.startswith("pub impl ") or line.startswith("impl "):
             continue
 
-        m = re.match(r"^pub(\((?:all|open)\))? (async )?fn ([A-Za-z_][\w:]*)\(", line)
+        m = re.match(r"^pub(\((?:all|open)\))? (async )?fn(?:\[[^\]]+\])? ([A-Za-z_][\w:]*)\(", line)
         if m:
             plain.append((m.group(3), line.rstrip(" {")))
             continue
@@ -155,7 +168,7 @@ def parse_mbti(text):
 
 DECL = re.compile(
     r"^\s*(?:pub(?:\(all\)|\(open\))?\s+)?(?:async\s+)?"
-    r"(fn|struct|enum|suberror|trait|type|extend|impl)\s+([A-Za-z_][\w:]*)"
+    r"(fn|struct|enum|suberror|trait|type|extend|impl)(?:\[[^\]]+\])?\s+([A-Za-z_][\w:]*)"
 )
 VARIANT = re.compile(r"^\s{2,}([A-Za-z_]\w*)\s*(\(|:|$)")
 
@@ -534,7 +547,8 @@ __NAV__
         <p>Every public type, function, method, trait and error, one plate per package and
           alphabetical within each group. Import one package at a time:
           <code>moonbitstack/moonast/quote</code>, <code>/attr</code>, <code>/gen</code>,
-          <code>/cli</code>.</p>
+          <code>/cli</code>, <code>/visit</code>, <code>/derive</code>, <code>/laws</code> — or
+          use the zero-I/O root facade <code>moonbitstack/moonast</code>.</p>
       </section>
 __BODY__
     </div>

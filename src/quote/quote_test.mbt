@@ -609,3 +609,81 @@ test "pat template formats and splices structured match patterns" {
     "match item {\n  Some((head, tail)) => head\n  None => 0\n}",
   )
 }
+
+///|
+test "int64, uint, uint64, double and char literal constructors render valid literals" {
+  assert_eq(@quote.int64(-99L).to_string(), "-99L")
+  assert_eq(@quote.uint(42U).to_string(), "42U")
+  assert_eq(@quote.uint64(1024UL).to_string(), "1024UL")
+  assert_eq(@quote.double(3.5).to_string(), "3.5")
+  assert_eq(@quote.double(2.0).to_string(), "2.0")
+  assert_eq(@quote.char('z').to_string(), "'z'")
+  assert_eq(@quote.char('\n').to_string(), "'\\n'")
+  let code = @quote.expr("($a, $b, $c, $d, $e)")
+    .set("a", @quote.int64(7L))
+    .set("b", @quote.uint(8U))
+    .set("c", @quote.uint64(9UL))
+    .set("d", @quote.double(1.25))
+    .set("e", @quote.char('\''))
+    .render()
+  assert_eq(code.to_string(), "(7L, 8U, 9UL, 1.25, '\\'')")
+}
+
+///|
+test "generic parameter list [$T*] splices across struct, fn, impl and type arguments" {
+  let params = [@quote.ident("A"), @quote.ident("B")]
+  let decl = @quote.items("pub struct Pair[$T*] {\n  items : ($T*)\n}")
+    .splice("T", params)
+    .render()
+  assert_true(decl.to_string().contains("pub struct Pair[A, B]"))
+  assert_true(decl.to_string().contains("items : (A, B)"))
+  let fn_code = @quote.items(
+      "pub fn[$T* : Show] show_pair(p : Pair[$T*]) -> Unit {\n  ignore(p)\n}",
+    )
+    .splice("T", params)
+    .render()
+  let fn_text = fn_code.to_string()
+  assert_true(fn_text.contains("pub fn[A :"))
+  assert_true(fn_text.contains("B :"))
+  assert_true(fn_text.contains("show_pair(p : Pair[A, B])"))
+  let impl_code = @quote.items(
+      "pub impl[$T* : Show] Show for Pair[$T*] with fn output(self, logger) {\n  ignore((self, logger))\n}",
+    )
+    .splice("T", params)
+    .render()
+  let impl_text = impl_code.to_string()
+  assert_true(impl_text.contains("pub impl[A :"))
+  assert_true(impl_text.contains("B :"))
+  assert_true(impl_text.contains("Show for Pair[A, B]"))
+}
+
+///|
+test "match guard splices support single condition and variadic $guards* conjunctions" {
+  let single = @quote.cases("Some(v) if $cond => v")
+    .set("cond", @quote.expr("v > 0").render())
+    .render()
+  assert_eq(single.to_string(), "Some(v) if v > 0 => v")
+  let conj = @quote.cases("Some(v) if $guards* => v")
+    .splice("guards", [
+      @quote.expr("v > 0").render(),
+      @quote.expr("v < 100").render(),
+    ])
+    .render()
+  assert_eq(conj.to_string(), "Some(v) if v > 0 && v < 100 => v")
+  let empty = @quote.cases("Some(v) if $guards* => v")
+    .splice("guards", [])
+    .render()
+  assert_eq(empty.to_string(), "Some(v) => v")
+}
+
+///|
+test "let mut with explicit type annotation round-trips cleanly with mut and type intact" {
+  let code = @quote.items(
+    "fn counter() -> Int32 {\n  let mut count : Int32 = 0\n  count = count + 1\n  count\n}",
+  ).render()
+  let text = code.to_string()
+  assert_true(text.contains("let mut count : Int32 = 0"))
+  let stripped = text.split("\n").filter(l => l != "///|").collect().join("\n")
+  let reparsed = @quote.items(stripped).render().to_string()
+  assert_eq(reparsed, text)
+}

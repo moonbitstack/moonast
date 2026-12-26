@@ -10,17 +10,27 @@ import {
 }
 
 // Values
+pub fn diff_stale(String, String, output? : String) -> String
+
 pub fn is_optional(StringView) -> Bool
 
 pub fn json_schema(StringView) -> String
 
 pub fn object_schema(Array[Param], String) -> String raise
 
+pub fn parse_aspects(Decl) -> Array[AroundSpec] raise
+
 pub fn read(String, String) -> Array[Decl] raise Refused
+
+pub fn read_consts(ArrayView[Decl]) -> Array[ConstView]
 
 pub fn read_impls(ArrayView[Decl]) -> Array[ImplView]
 
+pub fn read_suberrors(ArrayView[Decl]) -> Array[SuberrorView]
+
 pub fn read_traits(ArrayView[Decl]) -> Array[TraitView]
+
+pub fn read_type_aliases(ArrayView[Decl]) -> Array[TypeAliasView]
 
 pub fn render(&Generator, Array[(String, String)]) -> String raise
 
@@ -28,7 +38,13 @@ pub fn run_lints(ArrayView[&LintRule], ArrayView[Decl]) -> Array[LintFinding]
 
 pub fn type_args(StringView) -> (String, Array[String])?
 
+pub fn verify_generated_source(String, file? : String) -> Unit raise Refused
+
+pub fn verify_generated_syntax(@quote.Code) -> Unit raise Refused
+
 pub fn wrap_aspect(Decl, String, before? : @quote.Code, after? : @quote.Code) -> @quote.Code raise
+
+pub fn wrap_onion(Decl, ArrayView[AroundSpec], wrapper_name? : String) -> @quote.Code raise
 
 // Errors
 #derive(@debug.Debug)
@@ -41,6 +57,22 @@ pub fn Refused::to_string(Self) -> String
 pub impl Show for Refused
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AroundSpec {
+  around : String
+  order : Int32
+  name : String?
+}
+pub fn AroundSpec::equal(Self, Self) -> Bool
+pub fn AroundSpec::not_equal(Self, Self) -> Bool
+pub fn AroundSpec::to_repr(Self) -> @debug.Repr
+
+pub struct AspectGenerator {
+  prefix : String
+}
+pub fn AspectGenerator::new(prefix? : String) -> Self
+pub impl Generator for AspectGenerator
+
 #derive(@debug.Debug)
 pub(all) struct Case {
   name : String
@@ -49,15 +81,36 @@ pub(all) struct Case {
 }
 pub fn Case::to_repr(Self) -> @debug.Repr
 
+type CompositeGenerator
+pub fn CompositeGenerator::new(String, Array[&Generator]) -> Self
+pub impl Generator for CompositeGenerator
+
+pub(all) struct ConstView {
+  name : String
+  ty : String?
+  is_constant : Bool
+  public : Bool
+  doc : String
+  span : DeclSpan
+  attrs : @list.List[@attribute.Attribute]
+  file : String
+}
+
 pub(all) enum Decl {
   Struct(name~ : String, fields~ : Array[Field], attrs~ : @list.List[@attribute.Attribute], public~ : Bool, file~ : String, raw~ : @syntax.Impl)
   Enum(name~ : String, constructors~ : Array[String], cases~ : Array[Case], attrs~ : @list.List[@attribute.Attribute], public~ : Bool, file~ : String, raw~ : @syntax.Impl)
   Func(owner~ : String?, name~ : String, params~ : Array[Param], returns~ : String?, is_async~ : Bool, attrs~ : @list.List[@attribute.Attribute], public~ : Bool, file~ : String, raw~ : @syntax.Impl)
   Other(file~ : String, attrs~ : @list.List[@attribute.Attribute], raw~ : @syntax.Impl)
 }
+pub fn Decl::as_const(Self) -> ConstView?
 pub fn Decl::as_impl(Self) -> ImplView?
+pub fn Decl::as_suberror(Self) -> SuberrorView?
 pub fn Decl::as_trait(Self) -> TraitView?
+pub fn Decl::as_type_alias(Self) -> TypeAliasView?
 pub fn Decl::attrs(Self) -> @list.List[@attribute.Attribute]
+pub fn Decl::doc(Self) -> String
+pub fn Decl::field_docs(Self) -> Map[String, String]
+pub fn Decl::field_spans(Self) -> Array[(String, DeclSpan)]
 pub fn Decl::file(Self) -> String
 pub fn Decl::is_public(Self) -> Bool
 pub fn Decl::name(Self) -> String
@@ -65,6 +118,19 @@ pub fn Decl::params(Self) -> Array[String]
 pub fn Decl::raises(Self) -> String
 pub fn Decl::raw(Self) -> @syntax.Impl
 pub fn Decl::shape(Self) -> Shape?
+pub fn Decl::span(Self) -> DeclSpan
+pub fn Decl::type_params(Self) -> Array[TypeParam]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DeclSpan {
+  line : Int32
+  column : Int32
+  start : Int32
+  end : Int32
+}
+pub fn DeclSpan::equal(Self, Self) -> Bool
+pub fn DeclSpan::not_equal(Self, Self) -> Bool
+pub fn DeclSpan::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub(all) struct Field {
@@ -101,6 +167,32 @@ pub fn LintFinding::to_repr(Self) -> @debug.Repr
 pub fn LintFinding::to_string(Self) -> String
 pub impl Show for LintFinding
 
+#derive(Eq, @debug.Debug)
+pub(all) struct OriginEntry {
+  gen_start : Int32
+  gen_end : Int32
+  source_file : String
+  source_line : Int32
+  source_column : Int32
+  attr : String
+}
+pub fn OriginEntry::equal(Self, Self) -> Bool
+pub fn OriginEntry::not_equal(Self, Self) -> Bool
+pub fn OriginEntry::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+type OriginMap
+pub fn OriginMap::entries(Self) -> ArrayView[OriginEntry]
+pub fn OriginMap::equal(Self, Self) -> Bool
+pub fn OriginMap::format_loc(Self, Int32) -> String?
+pub fn OriginMap::length(Self) -> Int32
+pub fn OriginMap::lookup(Self, Int32) -> OriginEntry?
+pub fn OriginMap::new() -> Self
+pub fn OriginMap::not_equal(Self, Self) -> Bool
+pub fn OriginMap::record(Self, gen_start~ : Int32, gen_end~ : Int32, source_file~ : String, source_line~ : Int32, source_column~ : Int32, attr? : String) -> Unit
+pub fn OriginMap::record_decl(Self, gen_start~ : Int32, gen_end~ : Int32, Decl, attr? : String) -> Unit
+pub fn OriginMap::to_repr(Self) -> @debug.Repr
+
 pub(all) struct Param {
   name : String?
   ty : String?
@@ -130,6 +222,18 @@ pub(all) enum Shape {
 }
 pub fn Shape::to_repr(Self) -> @debug.Repr
 
+pub(all) struct SuberrorView {
+  name : String
+  cases : Array[Case]
+  public : Bool
+  open : Bool
+  all : Bool
+  doc : String
+  span : DeclSpan
+  attrs : @list.List[@attribute.Attribute]
+  file : String
+}
+
 pub(all) struct TraitMethod {
   name : String
   params : Array[Param]
@@ -146,6 +250,26 @@ pub(all) struct TraitView {
   attrs : @list.List[@attribute.Attribute]
   file : String
 }
+
+pub(all) struct TypeAliasView {
+  name : String
+  params : Array[String]
+  target : String
+  public : Bool
+  doc : String
+  span : DeclSpan
+  attrs : @list.List[@attribute.Attribute]
+  file : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TypeParam {
+  name : String
+  bounds : Array[String]
+}
+pub fn TypeParam::equal(Self, Self) -> Bool
+pub fn TypeParam::not_equal(Self, Self) -> Bool
+pub fn TypeParam::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

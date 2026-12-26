@@ -212,3 +212,44 @@ turned them into CRLF does not fail.
   that text: `T?` and `Option[T]` are the same type.
 - A generator may only add code. Everything it writes calls interfaces that already
   exist, so a project can use the annotation and the hand-written form side by side.
+
+## Root facade, typed value parsers, `visit`, `derive`, and `#aspect.wrap`
+
+Import `moonbitstack/moonast` directly for a zero-I/O, zero-`async` four-target facade
+covering `attr`, `quote`, `gen`, `visit`, and `derive` (leaving `moonast/cli` isolated to
+generator executables):
+
+```mbt
+let reg_src =
+  #|#reg.field(offset="0x10")
+  #|pub struct Ctrl {
+  #|  enable : Bool
+  #|}
+let reg_decls = @moonast.read("reg.mbt", reg_src)
+guard @moonast.find(reg_decls[0].attrs(), "reg.field") is Some(reg_attr) else {
+  abort("annotated")
+}
+let reg_args = @moonast.Spec::new("reg.field")
+  .required("offset", Str)
+  .bind(reg_attr, file="reg.mbt")
+assert_eq(reg_args.int64("offset"), Some(16L))
+let offset_fn = @moonast.items("pub fn ctrl_offset() -> Int64 { $off }")
+  .set("off", @moonast.int64(16L))
+  .render()
+@moonast.verify_generated_syntax(offset_fn)
+assert_true(offset_fn.to_string().contains("16L"))
+```
+
+- Parse numbers, lists, and type ASTs stored in attribute strings with `Args::int`,
+  `Args::int64` (`0x`, `0b`, `0o`, `_`, negative), `Args::double`, `Args::list`, and
+  `Args::type_expr` — refusals report the exact offending column inside the string.
+- Traverse or immutably rewrite official `@syntax` ASTs with `@visit.Visitor` and
+  `@visit.Folder`.
+- Build `#derive` generators with `@derive.DeriveInput`, `@derive.Deriver`,
+  `@derive.impl_header_with_bounds`, `@derive.map_fields`, `@derive.fold_fields`,
+  `@derive.match_variants`, `@derive.AttrDeriveGenerator` (`#ast.attr`), and
+  `@derive.KnobDeriveGenerator` (`#knob.config`).
+- Stack compile-time zero-closure aspect wrappers with `#aspect.wrap(around="...", order="...")`
+  via `@gen.AspectGenerator` or `@gen.wrap_onion`, validate output syntax before writing via
+  `@gen.verify_generated_syntax`, map generated lines back via `@gen.OriginMap`, and run
+  incremental or multi-file `--out-dir` generation with `@cli.run_with` and `@cli.DigestCache`.

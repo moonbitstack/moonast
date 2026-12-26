@@ -154,6 +154,102 @@ pub fn int(value : Int32) -> Code {
 }
 
 ///|
+/// A 64-bit signed integer literal, e.g. `42L`.
+///
+/// ```mbt check
+/// test {
+///   inspect(@quote.int64(42L).to_string(), content="42L")
+/// }
+/// ```
+pub fn int64(value : Int64) -> Code {
+  { body: Expr(parse_expr(value.to_string() + "L")), } catch {
+    _ => abort("an int64 literal always parses")
+  }
+}
+
+///|
+/// A 32-bit unsigned integer literal, e.g. `42U`.
+///
+/// ```mbt check
+/// test {
+///   inspect(@quote.uint(42U).to_string(), content="42U")
+/// }
+/// ```
+pub fn uint(value : UInt32) -> Code {
+  { body: Expr(parse_expr(value.to_string() + "U")), } catch {
+    _ => abort("a uint literal always parses")
+  }
+}
+
+///|
+/// A 64-bit unsigned integer literal, e.g. `42UL`.
+///
+/// ```mbt check
+/// test {
+///   inspect(@quote.uint64(42UL).to_string(), content="42UL")
+/// }
+/// ```
+pub fn uint64(value : UInt64) -> Code {
+  { body: Expr(parse_expr(value.to_string() + "UL")), } catch {
+    _ => abort("a uint64 literal always parses")
+  }
+}
+
+///|
+/// A 64-bit floating-point literal, e.g. `3.14` or `1.0`.
+///
+/// ```mbt check
+/// test {
+///   inspect(@quote.double(3.5).to_string(), content="3.5")
+/// }
+/// ```
+pub fn double(value : Double) -> Code {
+  let pos_inf = 1.0 / 0.0
+  let neg_inf = -1.0 / 0.0
+  let text = if value.is_nan() {
+    "(0.0 / 0.0)"
+  } else if value == pos_inf {
+    "(1.0 / 0.0)"
+  } else if value == neg_inf {
+    "(-1.0 / 0.0)"
+  } else {
+    let raw = value.to_string()
+    if raw.contains(".") || raw.contains("e") || raw.contains("E") {
+      raw
+    } else {
+      raw + ".0"
+    }
+  }
+  { body: Expr(parse_expr(text)), } catch {
+    _ => abort("a double literal always parses")
+  }
+}
+
+///|
+/// A character literal with proper MoonBit escaping, e.g. `'a'` or `'\n'`.
+///
+/// ```mbt check
+/// test {
+///   inspect(@quote.char('a').to_string(), content="'a'")
+/// }
+/// ```
+pub fn char(value : Char) -> Code {
+  let inner = match value {
+    '\'' => "\\'"
+    '\\' => "\\\\"
+    '\n' => "\\n"
+    '\r' => "\\r"
+    '\t' => "\\t"
+    c if c.to_int() < 0x20 || c.to_int() == 0x7f =>
+      "\\u{" + c.to_int().to_string(radix=16) + "}"
+    c => c.to_string()
+  }
+  { body: Expr(parse_expr("'" + inner + "'")), } catch {
+    _ => abort("a char literal always parses")
+  }
+}
+
+///|
 /// A boolean literal.
 ///
 /// ```mbt check
@@ -223,7 +319,13 @@ fn print(body : Body) -> String {
   match body {
     Items(@list.Empty) => ""
     Items(impls) => print_items(impls)
-    Expr(w) => unwrap_body(@fmt.impls_to_string(@list.singleton(w)))
+    Expr(w) => {
+      let one = @list.singleton(w)
+      heal_let_mut(
+        unwrap_body(@fmt.impls_to_string(one)),
+        collect_let_muts(one),
+      )
+    }
     Type(w) => unwrap_type(@fmt.impls_to_string(@list.singleton(w)))
     Name(n) => n
     Text(t) => "\"" + escape(t) + "\""
@@ -232,81 +334,6 @@ fn print(body : Body) -> String {
     Pat(w) =>
       unwrap_pat(uncase(unwrap_body(@fmt.impls_to_string(@list.singleton(w)))))
   }
-}
-
-///|
-/// The cases of a printed `match`, one per line, without the `match` that gives
-/// them their layout.
-fn uncase(text : String) -> String {
-  let lines = text.split("\n").map(l => l.to_owned()).to_array()
-  guard lines.length() > 2 else { return "" }
-  dedent(lines[1:lines.length() - 1])
-}
-
-///|
-/// The fields of a printed record, without its braces: on one line when the
-/// printer kept them there, one per line when it did not.
-fn unfield(text : String) -> String {
-  if text.has_prefix("{ ") && text.has_suffix(" }") && text.length() > 3 {
-    return without_last_comma(text[2:text.length() - 2].to_owned())
-  }
-  let lines = text.split("\n").map(l => l.to_owned()).to_array()
-  guard lines.length() > 2 else { return "" }
-  without_last_comma(dedent(lines[1:lines.length() - 1]))
-}
-
-///|
-/// The printer writes a comma after every field, `{ x: 1, }`; the list a reader
-/// gets back reads better without the one at the end.
-fn without_last_comma(text : String) -> String {
-  if text.has_suffix(",") {
-    text[:text.length() - 1].to_owned()
-  } else {
-    text
-  }
-}
-
-///|
-/// Lines that stood one level inside braces, as they read one level out.
-fn dedent(lines : ArrayView[String]) -> String {
-  let out = []
-  for line in lines {
-    out.push(if line.has_prefix("  ") { line[2:].to_owned() } else { line })
-  }
-  out.join("\n")
-}
-
-///|
-/// The printer writes a `declare fn` as a `fn` with no body, which does not compile, so those
-/// go through one at a time and get the word back.
-fn print_items(impls : @list.List[@syntax.Impl]) -> String {
-  if !impls.iter().any(declared) {
-    return @fmt.format(@fmt.impls_to_string(impls))
-  }
-  let out = StringBuilder()
-  for one in impls {
-    let text = @fmt.format(@fmt.impls_to_string(@list.singleton(one)))
-    out.write_string(if declared(one) { with_declare(text) } else { text })
-  }
-  out.to_string()
-}
-
-///|
-fn declared(one : @syntax.Impl) -> Bool {
-  one is TopFuncDef(decl_body=DeclNone, ..)
-}
-
-///|
-/// `text` with `declare` before the line its function starts on, below any `///` above it.
-fn with_declare(text : String) -> String {
-  let lines = text.split("\n").map(l => l.to_owned()).to_array()
-  for i, line in lines {
-    if !line.has_prefix("//") && !line.has_prefix("#") && line != "" {
-      lines[i] = "declare " + line
-      break
-    }
-  }
-  lines.join("\n")
 }
 
 ///|
